@@ -106,18 +106,19 @@
     }
     .dock {
       position: fixed; z-index: 8;
-      left: 50%; bottom: 18dvh;
-      transform: translateX(-50%);
-      width: max-content; max-width: 92vw;
-      flex-direction: column-reverse; align-items: center; gap: 6px;
-      padding-bottom: env(safe-area-inset-bottom);
+      left: auto; right: 8px; top: 11dvh; bottom: auto;
+      transform: none;
+      width: max-content; max-width: 34vw;
+      flex-direction: column; align-items: flex-end; gap: 4px;
+      padding-bottom: 0;
     }
     .dock button {
-      font-size: 18px; padding: 12px 28px; min-width: 108px;
+      font-size: 15px; padding: 8px 14px; min-width: 0;
       box-shadow: 0 8px 22px rgba(0,0,0,.45);
     }
     .dock p {
-      color: #fff; text-align: center; font-size: 13px; max-width: 88vw;
+      color: #fff; text-align: right; font-size: 12px; line-height: 1.35;
+      max-width: 34vw;
       text-shadow: 0 1px 3px rgba(0,0,0,.85);
     }
   }
@@ -134,7 +135,7 @@
 </div>
 <div class="dock">
   <button type="button" id="btn-play">播放</button>
-  <p id="hint">点播放跟着唱。按住画面拖动，人会转。</p>
+  <p id="hint">点播放跟着唱。肚子和嘴前的气会一起震。</p>
 </div>
 <p id="count"></p>
 
@@ -274,6 +275,8 @@
   const steadyMeshes = [];
   /* 朝前：腹直肌中心减去膈肌中心，去掉上下。鼓出只沿这一根，不再另算一套方向。 */
   const anteriorWorld = new THREE.Vector3();
+  const mouthWorld = new THREE.Vector3();
+  let airGroup = null;
   const orbitTarget = new THREE.Vector3();
   const turnOffset = new THREE.Vector3();
   const turnSpherical = new THREE.Spherical();
@@ -1008,6 +1011,67 @@
     el.dataset.mouthNy = mouthNy.toFixed(3);
     el.dataset.mouthHalf = mouthHalfY.toFixed(3);
     el.dataset.craniumN = String(craniumMeshes.length);
+    mouthWorld.copy(mouthAt);
+  }
+
+  /* 嘴前一串气。唱的时候从牙前面喷出去，并跟着肚子同一频率抖。开头吸气时往回走。 */
+  function buildAir() {
+    if (airGroup || mouthWorld.lengthSq() < 0.01) return;
+    const mat = new THREE.MeshStandardMaterial({
+      color: 0xeaf6ff, emissive: 0xb7def5, emissiveIntensity: 0.9,
+      transparent: true, opacity: 0, depthWrite: false, roughness: 0.22, metalness: 0,
+    });
+    const geom = new THREE.SphereGeometry(0.024, 14, 10);
+    airGroup = new THREE.Group();
+    airGroup.name = 'air-stream';
+    for (let i = 0; i < 9; i++) {
+      const s = new THREE.Mesh(geom, mat);
+      s.userData.i = i;
+      s.visible = false;
+      s.renderOrder = 4;
+      airGroup.add(s);
+    }
+    scene.add(airGroup);
+  }
+  const airFwd = new THREE.Vector3();
+  const airSide = new THREE.Vector3();
+  const airUp = new THREE.Vector3(0, 1, 0);
+  function placeAir(t) {
+    if (!airGroup || anteriorWorld.lengthSq() < 0.5) return;
+    airFwd.copy(anteriorWorld);
+    airFwd.y = 0;
+    if (airFwd.lengthSq() < 1e-8) return;
+    airFwd.normalize();
+    airSide.crossVectors(airUp, airFwd);
+    if (airSide.lengthSq() < 1e-8) airSide.set(1, 0, 0);
+    airSide.normalize();
+    const lv = pulseLevel(t);
+    const holding = t >= cfg.hold.t && t < cfg.hold.t + cfg.hold.dur;
+    const inhale = t < 1.5;
+    let power = 0;
+    let dir = 1;
+    if (inhale) { power = 0.28 * diaphragmLevel(t); dir = -1; }
+    else if (lv > 0.03) power = 0.4 + lv * 0.6;
+    else if (holding) power = 0.72;
+    const hz = typeof cfg.tremorHz === 'number' ? cfg.tremorHz : 9;
+    const mat = airGroup.children[0].material;
+    mat.opacity = Math.min(0.88, 0.28 + power * 0.62);
+    let shown = 0;
+    airGroup.children.forEach(function (s) {
+      const i = s.userData.i;
+      const along = 0.045 + i * 0.026;
+      const amp = 0.006 + power * 0.02;
+      const wobble = Math.sin(t * Math.PI * 2 * hz + i * 0.85);
+      s.visible = power > 0.04;
+      if (s.visible) shown++;
+      s.position.copy(mouthWorld);
+      s.position.addScaledVector(airFwd, dir * along);
+      s.position.addScaledVector(airSide, wobble * amp);
+      s.position.addScaledVector(airUp, Math.cos(t * Math.PI * 2 * hz + i * 0.6) * amp * 0.7);
+      const pulse = 0.45 + 0.55 * (0.5 + 0.5 * wobble);
+      s.scale.setScalar(Math.max(0.4, power * (0.62 + i * 0.07) * pulse));
+    });
+    document.documentElement.dataset.air = String(shown);
   }
 
   function frameAbdomen() {
@@ -1024,19 +1088,29 @@
     });
     if (box.isEmpty()) return;
     const fullH = box.max.y - box.min.y;
-    /* 全身盒子含脚。裁掉下面三成（小腿和脚），画面从颅顶到大腿。 */
-    box.min.y += fullH * 0.30;
+    /* 只留到腹直肌下缘。再往下是大腿根，斜着往上看会变成两腿中间。 */
+    let yCut = box.min.y + fullH * 0.47;
+    pulseMeshes.forEach(function (o) {
+      if (!o.userData.rectus) return;
+      const b = new THREE.Box3().setFromObject(o);
+      if (b.min.y < yCut) yCut = b.min.y - 0.03;
+    });
+    scene.traverse(function (o) {
+      if (!o.isMesh || !o.visible) return;
+      const b = new THREE.Box3().setFromObject(o);
+      if (b.max.y < yCut) o.visible = false;
+    });
+    box.min.y = Math.max(box.min.y, yCut);
     const c = box.getCenter(new THREE.Vector3());
     const s = box.getSize(new THREE.Vector3());
-    /* 斜下 45°：身前水平方向先绕竖直轴转到侧前 45°，镜头降到目标下方，往上看肚子。
-       验算：anteriorWorld=(0,0,1) 时镜头方向约为 (0.50, -0.71, 0.50)。
-       不改 anteriorWorld 本身，肚子左右变厚仍沿身体左右。 */
+    /* 略从下往前看肚子和嘴，侧开约 28°，低头约 15°。不伸到两腿中间。
+       验算：anteriorWorld=(0,0,1) 时镜头方向约为 (0.46, -0.26, 0.85)。 */
     const dir = anteriorWorld.clone();
     dir.y = 0;
     if (dir.lengthSq() < 1e-8) dir.set(0, 0, 1);
-    dir.normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 4);
-    dir.multiplyScalar(Math.cos(Math.PI / 4));
-    dir.y = -Math.sin(Math.PI / 4);
+    dir.normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), 0.50);
+    dir.multiplyScalar(Math.cos(0.26));
+    dir.y = -Math.sin(0.26);
     const dist = s.y / (1.50 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
     const look = new THREE.Vector3(c.x, c.y + s.y * 0.06, c.z);
     camera.position.copy(look).addScaledVector(dir, dist);
@@ -1048,6 +1122,7 @@
     document.documentElement.dataset.view = dir.x.toFixed(2) + ',' + dir.y.toFixed(2) + ',' + dir.z.toFixed(2);
     polishMuscleSkin();
     bindBulge();
+    buildAir();
     document.documentElement.dataset.frameH = s.y.toFixed(3);
     const el = document.documentElement;
     $('count').textContent = '腹直肌留在原位。剪开盖住它的腱膜 '
@@ -1441,8 +1516,11 @@
     if (!started) { renderer.render(scene, camera); return; }
     const t = clock();
     const lv = pulseLevel(t);
-    if (!q.has('shape')) applyLevel(lv);
-    applyOffsets(pulseMeshes, lv);
+    const hz = typeof cfg.tremorHz === 'number' ? cfg.tremorHz : 9;
+    const shake = lv > 0.04 ? Math.sin(t * Math.PI * 2 * hz) : 0;
+    if (!q.has('shape')) applyLevel(Math.max(0, Math.min(1, lv * (1 + shake * 0.25))));
+    applyOffsets(pulseMeshes, Math.max(0, lv * (1 + shake * 0.92)));
+    placeAir(t);
     applyOffsets(steadyMeshes, diaphragmLevel(t));
     document.documentElement.dataset.bulgeNow = lateralNow().toFixed(4);
     applyScore(t);
