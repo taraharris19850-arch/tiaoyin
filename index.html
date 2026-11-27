@@ -1,10 +1,526 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><style id="qw-theme">:root {
+  --contextual-navbar-foreground-color: #000000 !important;
+  --connection-foreground-color: #FFFFFF !important;
+  --automation-foreground-color: #FFFFFF !important;
+  --global-navbar-background-color: #F3F3F7 !important;
+  --accent-foreground-color: #FFFFFF !important;
+  --primary-foreground-color: #000000 !important;
+  --measure-foreground-color: #CB7600 !important;
+  --dimension-foreground-color: #1B84BF !important;
+  --warning-background-color: #FF9800 !important;
+  --warning-foreground-color: #000000 !important;
+  --success-background-color: #27700E !important;
+  --info-foreground-color: #FFFFFF !important;
+  --secondary-foreground-color: #000000 !important;
+  --info-background-color: #2196F3 !important;
+  --measure-background-color: #FFF8EF !important;
+  --contextual-navbar-background-color: #FFFFFF !important;
+  --accent-background-color: #4200DB !important;
+  --visualization-background-color: #6842FF !important;
+  --connection-background-color: #FF4B14 !important;
+  --secondary-background-color: #F9F9FB !important;
+  --danger-background-color: #C82745 !important;
+  --automation-background-color: #D600BA !important;
+  --success-foreground-color: #FFFFFF !important;
+  --danger-foreground-color: #FFFFFF !important;
+  --dimension-background-color: #EEF8FF !important;
+  --insight-foreground-color: #FFFFFF !important;
+  --primary-background-color: #FFFFFF !important;
+  --insight-background-color: #78008A !important;
+  --visualization-foreground-color: #FFFFFF !important;
+  --global-navbar-foreground-color: #5A5A5B !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-bg: #faf9fc !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: rgba(0, 0, 0, .12) !important;
+  --color-leftnav-bg: #ffffff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #ffffff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: rgba(0, 0, 0, .12) !important;
+  --color-border-light: rgba(0, 0, 0, .06) !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: rgba(255, 255, 255, 0) !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #ffffff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #F3F3F7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #ffffff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #ffffff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #ffffff !important;
+  --color-overlay: rgba(0, 0, 0, .5) !important;
+  --color-shadow: rgba(0, 0, 0, .08) !important;
+  --color-hover: rgba(0, 0, 0, .05) !important;
+  --color-tooltip-bg: rgba(0, 0, 0, .85) !important;
+  --color-tooltip-text: #ffffff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: rgba(66, 0, 219, .4) !important;
+  --color-voice-red-glow: rgba(219, 0, 0, .4) !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05) !important;
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, .08) !important;
+  --shadow-lg: 0 4px 16px 4px rgba(0, 0, 0, .16), 0 2px 6px 1px rgba(0, 0, 0, .16) !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #F3F3F7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #F3F3F7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338CA !important;
+  --qs-data-cat-02: #D97706 !important;
+  --qs-data-cat-03: #0891B2 !important;
+  --qs-data-cat-04: #8B5CF6 !important;
+  --qs-data-cat-05: #15803D !important;
+  --qs-data-cat-06: #0C4A6E !important;
+  --qs-data-cat-07: #D946EF !important;
+  --qs-data-cat-08: #65A30D !important;
+  --qs-data-cat-09: #1D4ED8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #C2410C !important;
+  --qs-data-cat-12: #115E59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+  --react-pdf-text-layer: 1 !important;
+  --highlight-bg-color: rgba(180, 0, 170, 1) !important;
+  --highlight-selected-bg-color: rgba(0, 100, 0, 1) !important;
+  --react-pdf-annotation-layer: 1 !important;
+  --annotation-unfocused-field-background: url("data:image/svg+xml;charset=UTF-8,<svg width='1px' height='1px' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' style='fill:rgba(0, 54, 255, 0.13);'/></svg>") !important;
+  --input-focus-border-color: Highlight !important;
+  --input-focus-outline: 1px solid Canvas !important;
+  --input-unfocused-border-color: transparent !important;
+  --input-disabled-border-color: transparent !important;
+  --input-hover-border-color: black !important;
+  --link-outline: none !important;
+}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>腹部弹性 · 跳音</title>
-<style>
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="跳音练习">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style nonce="nLZJXjDzkB/CGRDnCk8jZw==">
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
@@ -18,7 +534,7 @@
     height: min(calc(100vh - 76px), 920px);
     aspect-ratio: 9 / 16;
     position: relative;
-    background: #d4d6d8;
+    background: radial-gradient(ellipse 75% 60% at 50% 42%, #c9cbce 0%, #b6b8bc 55%, #8f9296 100%);
     overflow: hidden;
     flex: none;
     box-shadow: 0 14px 40px rgba(40, 36, 30, .16);
@@ -40,20 +556,21 @@
       2px 2px 0 #14120e, -2px 2px 0 #14120e, 2px -2px 0 #14120e, -2px -2px 0 #14120e;
   }
   .mark {
-    position: absolute; right: 4.5%; top: 18%;
+    position: absolute; right: 8%; top: 26%;
     z-index: 3; pointer-events: none;
     font-size: 3.1cqw; font-weight: 650; letter-spacing: .04em;
     color: rgba(255,255,255,.88);
     text-shadow: 0 1px 2px rgba(0,0,0,.65);
   }
   .score {
-    position: absolute; left: 3%; right: 3%; bottom: 2.6%;
+    position: absolute; left: 6%; right: 4%; bottom: 9%;
     z-index: 3; height: 31%;
     display: flex; flex-direction: column; justify-content: flex-end;
     pointer-events: none;
   }
   .notes, .syls { display: flex; align-items: flex-end; }
   .syls { align-items: center; margin-top: 1.2cqw; }
+  .syls .slot { text-align: left; padding-left: 2%; }
   .cell, .hold, .slot { flex: 1 1 0; text-align: center; min-width: 0; }
   .bar, .gap { flex: 0.38 0 0; text-align: center; }
   .cell b, .hold, .bar {
@@ -83,7 +600,7 @@
     position: absolute; inset: 0; z-index: 6;
     display: flex; align-items: center; justify-content: center;
     padding: 8%; text-align: center;
-    background: #d4d6d8; color: #2a2622; font-size: 4cqw; line-height: 1.5;
+    background: #e3e6e9; color: #2a2622; font-size: 4cqw; line-height: 1.5;
   }
   .dock {
     display: flex; align-items: center; gap: 16px;
@@ -158,29 +675,9 @@
     return;
   }
 
-  const TISSUE = ['bursa', 'fascia', 'sheath', 'aponeurosis', 'trochlea', 'retinaculum', 'ligament', 'raphe'];
   const KEY = s => (s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  const tissueKey = TISSUE.map(KEY);
   const pulseKey = cfg.pulseMuscles.map(KEY);
-  const steadyKey = cfg.steadyMuscles.map(KEY);
 
-  function nameKey(o) {
-    const parts = [];
-    let n = o, i = 0;
-    while (n && i < 4) {
-      if (n.name) parts.push(n.name);
-      n = n.parent;
-      i++;
-    }
-    return KEY(parts.join(' '));
-  }
-  function roleOf(o) {
-    const key = nameKey(o);
-    if (tissueKey.some(t => key.includes(t))) return 'other';
-    if (pulseKey.some(t => key.includes(t))) return 'pulse';
-    if (steadyKey.some(t => key.includes(t))) return 'steady';
-    return 'other';
-  }
 
   /* ---------- 简谱，跟着表长出来 ---------- */
   const score = buildScore(cfg);
@@ -214,7 +711,7 @@
       }
       ph.groups.forEach(g => {
         const cell = el('div', 'cell');
-        cell.appendChild(el('b', '', g.notes.join(' ')));
+        cell.appendChild(el('b', '', g.notes.join('')));
         notes.appendChild(cell);
         cells.push({ el: cell, index: g.index });
       });
@@ -227,7 +724,7 @@
     });
     notes.appendChild(el('div', 'bar', '|'));
     syls.appendChild(el('div', 'gap'));
-    const hold = el('div', 'hold', c.hold.n);
+    const hold = el('div', 'hold', String(c.hold.n).replace(/\s+/g, ''));
     notes.appendChild(hold);
     syls.appendChild(el('div', 'slot'));
     const line = $('line');
@@ -245,21 +742,27 @@
   /* ---------- 场景 ---------- */
   const frame = $('frame');
   const canvas = $('gl');
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  renderer.outputEncoding = THREE.sRGBEncoding;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.74;
+  /* 颜色和光线由下面的 matchMat 自己算到最终屏幕颜色，不再经过 sRGB 换算和电影色调映射。
+     之前两者叠加，再加上六盏灯，肉色被冲成奶油色。 */
+  renderer.outputEncoding = THREE.LinearEncoding;
+  renderer.toneMapping = THREE.NoToneMapping;
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xd4d6d8);
+  /* 背景交给 #frame 的雾灰渐变。 */
   const camera = new THREE.PerspectiveCamera(30, 9 / 16, 0.01, 50);
-  scene.add(new THREE.HemisphereLight(0xfff4ea, 0xb4c3d0, 0.40));
-  const keyLight = new THREE.DirectionalLight(0xfff1e4, 0.64);
+  scene.add(new THREE.HemisphereLight(0xfff4ea, 0xa9bccb, 0.58));
+  const keyLight = new THREE.DirectionalLight(0xfff1e4, 0.92);
   keyLight.position.set(0.55, 1.7, 2.2);
   scene.add(keyLight);
-  const rim = new THREE.DirectionalLight(0xc5d7e6, 0.34);
+  /* 范例里身体两边都有一圈冷白的轮廓光。两盏灯从背后左右打过来。 */
+  const rim = new THREE.DirectionalLight(0xcfe3f2, 0.75);
   rim.position.set(-1.6, 1.2, -1.2);
   scene.add(rim);
+  const rim2 = new THREE.DirectionalLight(0xcfe3f2, 0.6);
+  rim2.position.set(1.7, 0.9, -1.4);
+  scene.add(rim2);
   const fill = new THREE.DirectionalLight(0xffe4cc, 0.16);
   fill.position.set(1.4, 0.4, 1.3);
   scene.add(fill);
@@ -268,7 +771,7 @@
   under.position.set(0.3, -0.4, 1.7);
   scene.add(under);
 
-  const REST = new THREE.Color(0x6a3424);
+  const REST = new THREE.Color(0xcd804e);
   const HOT = new THREE.Color(0xffe14a);
   const EM = new THREE.Color(0xffc107);
   const pulseMeshes = [];
@@ -294,6 +797,153 @@
   resize();
 
   /* 肌肉表皮：略湿的薄膜高光，不是金属。顶点焊过之后这块材质才显出一整张皮，而不是一块块平面。 */
+  /* ---------- 统一的着色：和预览效果图用同一套公式 ----------
+     一盏固定在世界里的主光（从右上前方来），加一层上亮下暗的环境光；高光；轮廓一圈冷白的亮边。
+     亮度 = 底色 × (0.62 × 受光 + 0.38 × (0.55 + 0.45 × 法线朝上)) × bright，最后整体略提亮（1/1.1 次方）。
+     法线总是先翻到朝向镜头的一面，模型里面朝外、朝里的面都按同样的光算。
+     back：给不透明的脸用，从里面看到的那一面直接涂成暗红，嘴里不会透出白色。 */
+  const MATCH_LIGHT = new THREE.Vector3(-0.7, 1.4, 1.5).normalize();
+  const MATCH_VS = [
+    'varying vec3 vN;', 'varying vec3 vW;', 'varying vec3 vC;',
+    'void main() {',
+    '  vec4 w = modelMatrix * vec4(position, 1.0);',
+    '  vW = w.xyz;',
+    '  vN = normalize(mat3(modelMatrix) * normal);',
+    '#ifdef USE_COLOR',
+    '  vC = color;',
+    '#else',
+    '  vC = vec3(1.0);',
+    '#endif',
+    '  gl_Position = projectionMatrix * viewMatrix * w;',
+    '}',
+  ].join('\n');
+  /* 光线照着范例视频调：主光从左上前方来，偏暖；环境光上冷下暗；肉色压暗一点，再罩一层冷灰的雾，
+     越靠轮廓雾越浓，像隔着一层玻璃皮。脸和骨头走「玻璃」那一路：冷白、亮边更强。
+     嘴里那一面涂暗红：主要看法线是不是背着镜头，不全靠 gl_FrontFacing——有些安卓手机的显卡这个值不可靠，脸上会出现暗红斑。 */
+  const MATCH_FS = [
+    'uniform vec3 uColor;', 'uniform vec3 uEm;', 'uniform float uEmI;', 'uniform vec3 uLight;', 'uniform float uMode;',
+    'uniform vec3 uBack;', 'uniform float uUseBack;', 'uniform float uOpacity;',
+    'varying vec3 vN;', 'varying vec3 vW;', 'varying vec3 vC;',
+    'void main() {',
+    '  vec3 v = normalize(cameraPosition - vW);',
+    '  vec3 n = normalize(vN);',
+    '  float ndv = dot(n, v);',
+    '  float ndv0 = ndv;',
+    '  if (ndv < 0.0) { n = -n; ndv = -ndv; }',
+    '  float d = dot(n, uLight);',
+    '  float wrap = pow(clamp((d + 0.3) / 1.3, 0.0, 1.0), 1.2);',
+    '  vec3 amb = mix(vec3(0.34, 0.32, 0.36), vec3(0.66, 0.74, 0.86), 0.5 + 0.5 * n.y);',
+    '  float g = 1.0 - clamp(ndv, 0.0, 1.0);',
+    '  float nh = clamp(dot(n, normalize(v + uLight)), 0.0, 1.0);',
+    '  vec3 keyC = vec3(1.0, 0.93, 0.84);',
+    '  vec3 rimC = vec3(0.74, 0.84, 0.95);',
+    '  vec3 base = vC * uColor;',
+    '  vec3 c;',
+    '  if (uMode < 0.5) {',
+    '    c = base * (keyC * wrap * 0.65 + amb * 0.40) * (1.0 - 0.30 * pow(g, 1.5));',
+    '    c += vec3(pow(nh, 22.0) * 0.15) + rimC * pow(g, 3.2) * 0.45;',
+    '    c = mix(c, vec3(0.70, 0.73, 0.78), clamp(0.15 + 0.30 * g * g, 0.0, 1.0));',
+    '  } else if (uMode < 1.5) {',
+    '    c = base * (keyC * wrap * 0.45 + amb * 0.62) + vec3(pow(nh, 40.0) * 0.35) + rimC * pow(g, 2.4) * 0.55;',
+    '    if (uUseBack > 0.5 && (ndv0 < -0.2 || (!gl_FrontFacing && ndv0 < 0.0))) c = uBack;',
+    '  } else {',
+    '    c = base * (0.5 + 0.5 * wrap) * 0.55;',
+    '  }',
+    '  c += uEm * uEmI;',
+    '  gl_FragColor = vec4(clamp(c, 0.0, 1.0), uOpacity);',
+    '}',
+  ].join('\n');
+  function matchMat(o) {
+    const opt = o || {};
+    const m = new THREE.ShaderMaterial({
+      uniforms: {
+        uColor: { value: new THREE.Color(opt.color == null ? 0xffffff : opt.color) },
+        uEm: { value: new THREE.Color(0x000000) },
+        uEmI: { value: 0 },
+        uLight: { value: MATCH_LIGHT },
+        uMode: { value: opt.mode === 'glass' ? 1 : opt.mode === 'dark' ? 2 : 0 },
+        uBright: { value: opt.bright == null ? 1.15 : opt.bright },
+        uSpec: { value: opt.spec == null ? 0.18 : opt.spec },
+        uRimC: { value: new THREE.Color(0.74, 0.84, 0.92) },
+        uRim: { value: opt.rim == null ? 0.35 : opt.rim },
+        uRimP: { value: opt.rimP == null ? 3.0 : opt.rimP },
+        uBack: { value: new THREE.Color(opt.back == null ? 0x000000 : opt.back) },
+        uUseBack: { value: opt.back == null ? 0 : 1 },
+        uOpacity: { value: 1 },
+      },
+      vertexShader: MATCH_VS,
+      fragmentShader: MATCH_FS,
+      vertexColors: !!opt.vertexColors,
+      side: THREE.DoubleSide,
+    });
+    /* 跳音时 applyLevel 改的是 color、emissive、emissiveIntensity，这里接到着色器的参数上。 */
+    m.color = m.uniforms.uColor.value;
+    m.emissive = m.uniforms.uEm.value;
+    Object.defineProperty(m, 'emissiveIntensity', {
+      get() { return m.uniforms.uEmI.value; },
+      set(x) { m.uniforms.uEmI.value = x; },
+    });
+    return m;
+  }
+  /* 法线：同一位置（0.4 毫米以内）被拆成好几个顶点时，合在一起算，皮面不会出现一条条接缝。 */
+  function weldNormals(geom) {
+    const pos = geom.getAttribute('position');
+    const n = pos.count;
+    let index = geom.getIndex();
+    if (!index) {
+      const ids = new Uint32Array(n);
+      for (let i = 0; i < n; i++) ids[i] = i;
+      index = new THREE.BufferAttribute(ids, 1);
+      geom.setIndex(index);
+    }
+    const inv = 1 / 0.0004;
+    const map = new Map();
+    const group = new Int32Array(n);
+    let ng = 0;
+    for (let i = 0; i < n; i++) {
+      const k = Math.round(pos.getX(i) * inv) + ',' + Math.round(pos.getY(i) * inv) + ',' + Math.round(pos.getZ(i) * inv);
+      let gi = map.get(k);
+      if (gi == null) { gi = ng++; map.set(k, gi); }
+      group[i] = gi;
+    }
+    const acc = new Float32Array(ng * 3);
+    const ia = index.array;
+    const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+    for (let t = 0; t < ia.length; t += 3) {
+      a.fromBufferAttribute(pos, ia[t]);
+      b.fromBufferAttribute(pos, ia[t + 1]);
+      c.fromBufferAttribute(pos, ia[t + 2]);
+      b.sub(a); c.sub(a); b.cross(c);
+      for (let k = 0; k < 3; k++) {
+        const g3 = group[ia[t + k]] * 3;
+        acc[g3] += b.x; acc[g3 + 1] += b.y; acc[g3 + 2] += b.z;
+      }
+    }
+    const nor = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      const g3 = group[i] * 3;
+      const l = Math.hypot(acc[g3], acc[g3 + 1], acc[g3 + 2]) || 1;
+      nor[i * 3] = acc[g3] / l; nor[i * 3 + 1] = acc[g3 + 1] / l; nor[i * 3 + 2] = acc[g3 + 2] / l;
+    }
+    geom.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  }
+
+  /* 越贴近轮廓越亮，颜色偏冷白。肌肉、膜、骨头都用这一套，只是强弱不同。 */
+  function addRim(m, color, power, strength) {
+    const rimColor = new THREE.Color(color);
+    m.onBeforeCompile = function (sh) {
+      sh.uniforms.uRim = { value: rimColor };
+      sh.uniforms.uRimK = { value: strength };
+      sh.fragmentShader = 'uniform vec3 uRim;\nuniform float uRimK;\n' + sh.fragmentShader.replace(
+        '#include <emissivemap_fragment>',
+        '#include <emissivemap_fragment>\n'
+        + '  float rimF = 1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0);\n'
+        + '  totalEmissiveRadiance += uRim * uRimK * pow(rimF, ' + power.toFixed(1) + ');');
+    };
+    m.customProgramCacheKey = function () { return 'rim' + power + '_' + strength; };
+    return m;
+  }
+  /* 膜、腱、腱鞘：冷白半透明，像范例里包在肉外面的那层亮膜。 */
   function muscleMat(color, rough) {
     const m = new THREE.MeshPhysicalMaterial({
       color, roughness: rough, metalness: 0.02,
@@ -302,7 +952,7 @@
       emissive: new THREE.Color(0x000000), emissiveIntensity: 1,
     });
     m.userData.muscle = true;
-    return m;
+    return addRim(m, 0xbcd6ea, 2.5, 0.45);
   }
   /* 只改法线，不挪顶点。7 毫米内的反光取平均，大块平面不再一块块发亮。骨头位置和剪开的腱膜不变。 */
   function polishNormals(geom) {
@@ -351,109 +1001,19 @@
   function polishMuscleSkin() {
     let n = 0;
     scene.traverse(o => {
-      if (!o.isMesh || !o.visible || !o.material || !o.material.userData || !o.material.userData.muscle) return;
+      if (!o.isMesh || !o.visible || o.userData.noPolish || !o.material || !o.material.userData || !o.material.userData.muscle) return;
       if (!o.geometry || !o.geometry.attributes.position) return;
       polishNormals(o.geometry);
       n++;
     });
     document.documentElement.dataset.polish = String(n);
   }
-  /* 同一个角被拆成许多顶点时，法线各算各的，皮就像切面。把靠得很近的点焊回一处，再算法线。
-     0.15 毫米以内才算同一个点，左右两块肉不会被粘到一起。 */
-  let smoothBefore = 0;
-  let smoothAfter = 0;
-  function smoothSurface(geom) {
-    const posAttr = geom.getAttribute('position');
-    if (!posAttr || posAttr.count < 3) return;
-    smoothBefore += posAttr.count;
-    if (!geom.getIndex()) {
-      const ids = new Uint32Array(posAttr.count);
-      for (let i = 0; i < posAttr.count; i++) ids[i] = i;
-      geom.setIndex(new THREE.BufferAttribute(ids, 1));
-    }
-    const src = geom.getIndex().array;
-    const inv = 1 / 0.00015;
-    const map = new Map();
-    const remap = new Int32Array(posAttr.count);
-    const xyz = [];
-    for (let i = 0; i < posAttr.count; i++) {
-      const x = posAttr.getX(i), y = posAttr.getY(i), z = posAttr.getZ(i);
-      const k = Math.round(x * inv) + ',' + Math.round(y * inv) + ',' + Math.round(z * inv);
-      let id = map.get(k);
-      if (id == null) {
-        id = xyz.length / 3;
-        xyz.push(x, y, z);
-        map.set(k, id);
-      }
-      remap[i] = id;
-    }
-    const next = new Uint32Array(src.length);
-    for (let i = 0; i < src.length; i++) next[i] = remap[src[i]];
-    geom.setAttribute('position', new THREE.Float32BufferAttribute(xyz, 3));
-    geom.setIndex(new THREE.BufferAttribute(next, 1));
-    geom.deleteAttribute('normal');
-    geom.computeVertexNormals();
-    geom.computeBoundingSphere();
-    smoothAfter += xyz.length / 3;
-  }
-  function paint(root, color, opts) {
-    const o = opts || {};
-    root.traverse(m => {
-      if (!m.isMesh) return;
-      m.material = new THREE.MeshStandardMaterial({
-        color, roughness: o.rough == null ? 0.62 : o.rough, metalness: 0.04,
-        transparent: !!o.transparent, opacity: o.opacity == null ? 1 : o.opacity,
-        depthWrite: !o.transparent, side: THREE.DoubleSide,
-      });
-    });
-  }
+  const HEAD_BONES = ['frontal', 'parietal', 'occipital', 'temporal', 'sphenoid', 'ethmoid', 'maxilla', 'nasal', 'zygomatic',
+    'lacrimal', 'vomer', 'palatine', 'concha', 'alar', 'septal', 'mandible', 'incus', 'malleus', 'stapes', 'sinus'];
   function isRib(name) {
     const k = KEY(name);
     return k.includes('rib') || k.includes('costal') || k.includes('sternum') || k.includes('manubrium');
   }
-  /* 脸上这些小肌肉贴着闭嘴的样子。留下的话，下颌转开了嘴还是封住的，颅骨也透不出来。 */
-  function isFaceMuscle(key) {
-    return key.includes('temporalis') || key.includes('masseter') || key.includes('pterygoid')
-      || key.includes('orbicularis') || key.includes('zygomaticus') || key.includes('levatorlabii')
-      || key.includes('levatoranguli') || key.includes('levatornasolab') || key.includes('levatorpalpebrae')
-      || key.includes('nasalis') || key.includes('corrugator') || key.includes('risorius')
-      || key.includes('mentalis') || key.includes('depressoranguli') || key.includes('depressorlabii')
-      || key.includes('depressorsepti') || key.includes('buccinator') || key.includes('occipitofrontalis')
-      || key.includes('frontalis') || key.includes('auricularis') || key.includes('procerus');
-  }
-  function isTooth(name) {
-    const k = KEY(name);
-    return k.includes('incisor') || k.includes('canine') || k.includes('premolar')
-      || k.includes('molar') || k.includes('tooth');
-  }
-  function isLowerJaw(o) {
-    const names = [o.name, o.parent && o.parent.name];
-    for (const name of names) {
-      const k = KEY(name);
-      if (!k) continue;
-      if (k === 'mandible' || k.startsWith('mandible')) return true;
-      if (k.startsWith('lower') && isTooth(name)) return true;
-    }
-    return false;
-  }
-  /* 耳朵留下。嘴唇、头发、睫毛和身上的皮都不进画面，玻璃脸用后面那层壳，不靠这些碎片。 */
-  function isEarSkin(name) {
-    const k = KEY(name);
-    if (!k || k.includes('region') || k.includes('groove') || k.includes('notch')) return false;
-    const ears = ['helix', 'antihelix', 'tragus', 'antitragus', 'scapha', 'concha', 'lobule', 'cymba', 'eminentia', 'intertragic', 'auricle', 'auricular'];
-    return ears.some(h => k.includes(h));
-  }
-  function isCranium(name) {
-    const k = KEY(name);
-    if (!k || k.includes('mandible') || isTooth(name)) return false;
-    const keys = ['frontal', 'parietal', 'occipital', 'temporal', 'sphenoid', 'ethmoid', 'maxilla', 'nasal', 'zygomatic', 'lacrimal', 'vomer', 'palatine', 'concha', 'alar', 'septalcartilage'];
-    return keys.some(t => k.includes(t));
-  }
-  const jawMeshes = [];
-  const jawSkin = [];
-  const craniumMeshes = [];
-  const upperIncisors = [];
-  const lowerIncisors = [];
 
   const loader = new THREE.GLTFLoader();
   const base = 'models/';
@@ -466,110 +1026,200 @@
     fail('页面出错：' + msg);
   };
 
-  function onMuscle(gltf) {
+  /* ---------- 肌肉和骨骼：Écorché ----------
+     Écorché（github.com/Charleeh/ecorche，CC BY-SA 4.0）把 BodyParts3D 和 Z-Anatomy 合成一个人：
+     左右完全对称，层次按解剖关系理过，六块腹肌本身就有形状。每个部件的中文用途见下面。
+     文件里的坐标是压缩过的整数，外面套一层 0.0001 的缩放。读进来以后先换算成米、写进顶点，
+     每个网格都直接挂在场景下面，不带变换，后面算张嘴、鼓肚子都按米算。
+     肌肉的颜色在顶点色里：红是肉，越往肌腱越淡。这里按「淡的程度」换成橙棕和蓝白两种颜色。 */
+  const coverSheets = [];
+  const pulseKeyE = pulseKey.map(k => k.replace('abdominal', ''));
+  const MEAT = new THREE.Color(0xcd804e);
+  const PALE = new THREE.Color(0xd6e6f2);
+  function bakeEcorche(o) {
+    const g0 = o.geometry;
+    const pos = g0.getAttribute('position');
+    const nor = g0.getAttribute('normal');
+    const col = g0.getAttribute('color');
+    const n = pos.count;
+    const mw = o.matrixWorld;
+    const nm = new THREE.Matrix3().getNormalMatrix(mw);
+    const P = new Float32Array(n * 3);
+    const N = new Float32Array(n * 3);
+    const C = new Float32Array(n * 3);
+    const S = new Float32Array(n);
+    const v = new THREE.Vector3();
+    const nk = nor && nor.normalized ? (nor.array instanceof Int8Array ? 127 : nor.array instanceof Int16Array ? 32767 : 1) : 1;
+    const ck = col && col.normalized ? (col.array instanceof Uint8Array ? 255 : col.array instanceof Uint16Array ? 65535 : 1) : 1;
+    for (let i = 0; i < n; i++) {
+      v.set(pos.getX(i), pos.getY(i), pos.getZ(i)).applyMatrix4(mw);
+      P[i * 3] = v.x; P[i * 3 + 1] = v.y; P[i * 3 + 2] = v.z;
+      if (nor) {
+        v.set(Math.max(-1, nor.getX(i) / nk), Math.max(-1, nor.getY(i) / nk), Math.max(-1, nor.getZ(i) / nk)).applyMatrix3(nm).normalize();
+        N[i * 3] = v.x; N[i * 3 + 1] = v.y; N[i * 3 + 2] = v.z;
+      }
+      let s2 = 0;
+      if (col) {
+        const r = col.getX(i) / ck, gr = col.getY(i) / ck;
+        s2 = Math.min(1, Math.max(0, (gr / Math.max(r, 1e-3) - 0.15) / 0.55));
+      }
+      S[i] = s2;
+      C[i * 3] = MEAT.r + (PALE.r - MEAT.r) * s2;
+      C[i * 3 + 1] = MEAT.g + (PALE.g - MEAT.g) * s2;
+      C[i * 3 + 2] = MEAT.b + (PALE.b - MEAT.b) * s2;
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(P, 3));
+    if (nor) g.setAttribute('normal', new THREE.BufferAttribute(N, 3));
+    g.setAttribute('color', new THREE.BufferAttribute(C, 3));
+    g.setIndex(g0.index);
+    if (!nor) g.computeVertexNormals();
+    g.computeBoundingBox();
+    g.computeBoundingSphere();
+    o.geometry = g;
+    o.userData.tendonS = S;
+  }
+  function onEcorche(gltf) {
     const root = gltf.scene;
-    scene.add(root);
-    root.traverse(o => {
-      if (!o.isMesh) return;
-      const key = nameKey(o);
-      const matName = KEY((o.material && o.material.name) || '');
-      const tendon = matName.includes('tendon') || key.includes('tendon');
-      /* 筋膜是盖在肉外面的膜。留下会把腹直肌挡住。腱划、白线留下，那是肌肉自己的结构。 */
-      if (tissueKey.some(t => key.includes(t))) {
-        o.visible = false;
-        return;
-      }
-      if (isFaceMuscle(key)) {
-        o.visible = false;
-        return;
-      }
-      /* 「SYSTEM」是贴在总组上的水印字。总组本身不能藏，藏了整身肌肉一起没。只把这几个字的面去掉。 */
-      if (KEY(o.name).includes('system') && o.geometry.attributes.position.count < 400) {
-        o.geometry = new THREE.BufferGeometry();
-        return;
-      }
-      if (key.includes('lineaalba')) {
-        o.material = muscleMat(0xd4b8ac, 0.72);
-        o.renderOrder = 2;
-        return;
-      }
-      const role = roleOf(o);
-      if (role === 'pulse') {
-        const isRectus = key.includes('rectusabdominis');
-        /* 腱划比肌腹浅一号，但不能白。白了会被灯照成掉出来的碴。 */
-        o.material = muscleMat(tendon ? 0xb48370 : (isRectus ? 0x8d4a34 : 0x7c4030), tendon ? 0.62 : 0.46);
-        o.userData.base = o.material.color.clone();
-        o.userData.rectus = isRectus;
-        o.userData.tendon = tendon;
-        if (isRectus) {
-          o.renderOrder = tendon ? 5 : 4;
-          o.material.polygonOffset = true;
-          o.material.polygonOffsetFactor = -2;
-          o.material.polygonOffsetUnits = -2;
+    root.updateMatrixWorld(true);
+    const list = [];
+    root.traverse(o => { if (o.isMesh) list.push(o); });
+    const body = new THREE.Group();
+    body.name = 'ecorche';
+    scene.add(body);
+    let nPulse = 0;
+    for (const o of list) {
+      bakeEcorche(o);
+      o.position.set(0, 0, 0);
+      o.quaternion.identity();
+      o.scale.set(1, 1, 1);
+      body.add(o);
+      o.updateMatrixWorld(true);
+      const name = o.userData.name || o.name;
+      const key = KEY(name);
+      const layer = o.userData.layer || '';
+      const tissue = o.userData.tissue || '';
+      const bb = o.geometry.boundingBox;
+      const cy = (bb.min.y + bb.max.y) / 2;
+      o.userData.noPolish = true;
+      if (layer === 'skeleton') {
+        /* 牙不进画面：嘴里是暗的。 */
+        if (tissue === 'tooth') { o.visible = false; continue; }
+        /* 眼球：用 Écorché 的巩膜和角膜。 */
+        if (tissue === 'eye') {
+          o.material = matchMat({ color: 0xdee8f0, mode: 'glass' });
+          continue;
         }
-        pulseMeshes.push(o);
-      } else if (role === 'steady') {
-        o.material = muscleMat(0x6e3828, 0.52);
-        o.userData.diaphragm = true;
-        steadyMeshes.push(o);
-      } else {
-        o.material = muscleMat(0x7c4030, 0.48);
+        /* 头用人脸，不露头骨。颅骨、下颌、鼻和耳的软骨都藏起来。 */
+        if (cy > 1.49 && (tissue === 'cartilage' || HEAD_BONES.some(t => key.includes(t)))) { o.visible = false; continue; }
+        /* 骨头：冷白，不透明，和效果图一样。 */
+        o.material = matchMat({ color: 0xcfe0ea, mode: 'glass' });
+        continue;
       }
-      if (o.visible && o.geometry && o.geometry.attributes.position) smoothSurface(o.geometry);
-    });
-    document.documentElement.dataset.smooth = smoothBefore + '→' + smoothAfter;
+      /* 头里面的肉（脸上的表情肌、咀嚼肌、眼肌）被不透明的脸挡住，不画。 */
+      if (cy > 1.505) { o.visible = false; continue; }
+      /* 肉：颜色在顶点色里（橙棕到蓝白）。白线也照模型自带的颜色，不再整条涂白。 */
+      const m = matchMat({ color: 0xffffff, vertexColors: true, rim: 0.6, rimP: 2.5 });
+      o.material = m;
+      o.userData.base = m.color.clone();
+      if (pulseKeyE.some(t => key.includes(t))) {
+        o.userData.rectus = key.includes('rectusabdominis');
+        o.userData.tendon = false;
+        pulseMeshes.push(o);
+        nPulse++;
+      } else if (key.includes('internaloblique') || key.includes('transversusabdominis')) {
+        /* 腹内斜肌、腹横肌：它们的腱膜也盖在腹直肌前面，剪开时一起剪。 */
+        coverSheets.push(o);
+      }
+    }
+    document.documentElement.dataset.ecorche = list.length + ' 块，跳的 ' + nPulse + ' 块';
     done();
   }
-  function onBone(gltf) {
+  /* 膈肌：Écorché 里没有，从 Z-Anatomy 的人体模型里单独取出来，放在 diaphragm.glb。 */
+  function onDiaphragm(gltf) {
     const root = gltf.scene;
     scene.add(root);
+    root.updateMatrixWorld(true);
     root.traverse(o => {
       if (!o.isMesh) return;
-      if (KEY(o.name).includes('system') && o.geometry.attributes.position.count < 400) {
-        o.geometry = new THREE.BufferGeometry();
-        return;
-      }
-      const rib = isRib(o.name) || isRib(o.parent && o.parent.name);
-      const tooth = isTooth(o.name);
-      o.material = new THREE.MeshStandardMaterial({
-        color: tooth ? 0xf4f0e8 : 0x8aa6b8,
-        roughness: tooth ? 0.28 : 0.42,
-        metalness: 0.03,
-        transparent: rib && !tooth,
-        opacity: rib && !tooth ? 0.8 : 1,
-        depthWrite: !(rib && !tooth),
-        side: THREE.DoubleSide,
-      });
-      if (isLowerJaw(o)) jawMeshes.push(o);
-      if (isCranium(o.name)) craniumMeshes.push(o);
-      const nk = KEY(o.name);
-      if (nk.includes('medialincisor')) (nk.includes('lower') ? lowerIncisors : upperIncisors).push(o);
+      const tendon = KEY((o.material && o.material.name) || '').includes('tendon');
+      o.material = matchMat({ color: tendon ? 0xd6e6f2 : 0xb86c40, rim: 0.45 });
+      o.userData.diaphragm = true;
+      weldNormals(o.geometry);
+      steadyMeshes.push(o);
     });
     done();
   }
+
+  /* 皮肤分三类：头（磨砂玻璃）、脖子以下（透明玻璃）、不要的（毛发、指甲、皮内层、文字）。
+     下唇和下巴这几块跟下颌整块走，嘴缝才张得干净。 */
+  const headSkin = [];
+  const bodySkin = [];
+  const NECK_SKIN = ['carotid', 'musculartriangle', 'lateralregionofneck', 'posteriorregionofneck', 'sternocleidomastoidregion', 'submandibular', 'submental'];
+  const LOWER_LIP = ['mentalregion', 'mentolabial', 'oralregion', 'labialcommissure', 'angleofmouth'];
+  const UPPER_LIP = ['oralregion', 'labialcommissure', 'philtrum', 'tubercleofupperlip', 'nasolabial'];
   function onSkin(gltf) {
     if (!gltf.scene) { fail('皮肤模型是空的。'); return; }
     const root = gltf.scene;
     scene.add(root);
-    const hideSkin = new URLSearchParams(location.search).get('skin') === '0';
-    let ears = 0;
+    scene.updateMatrixWorld(true);
     root.traverse(o => {
       if (!o.isMesh) return;
-      if (hideSkin || !isEarSkin(o.name)) {
-        o.visible = false;
-        return;
-      }
-      o.material = new THREE.MeshStandardMaterial({
-        color: 0xd7a894, roughness: 0.58, metalness: 0.02, side: THREE.DoubleSide,
-      });
-      ears++;
+      o.visible = false;
+      const k = KEY(o.name);
+      const mk = KEY((o.material && o.material.name) || '');
+      if (k.includes('hair') || k.includes('eyelash') || k.includes('nail') || k.includes('system')) return;
+      if (mk === 'black' || mk === 'text' || mk.includes('nail') || mk.includes('ligament') || mk === 'skinin') return;
+      o.userData.skin = true;
+      const b = new THREE.Box3().setFromObject(o);
+      const cy = (b.min.y + b.max.y) / 2;
+      const isHead = cy > 1.47 && !NECK_SKIN.some(n => k.includes(n));
+      /* 模型里上下唇本来就是两块：下唇和下巴（Skin-5''）标成 lower，上唇（Skin-5'）标成 upper，嘴沿原来的唇线张开。 */
+      const matN = (o.material && o.material.name) || '';
+      if (isHead && LOWER_LIP.some(n => k.includes(n)) && matN === "Skin-5''" && b.max.y < 1.5375) o.userData.jaw = 'lower';
+      else if (isHead && UPPER_LIP.some(n => k.includes(n)) && matN === "Skin-5'") o.userData.jaw = 'upper';
+      (isHead ? headSkin : bodySkin).push(o);
     });
-    document.documentElement.dataset.skinN = String(ears);
+    /* 脸皮：Z-Anatomy 的皮一半是另一半镜像过去的，三角形有的朝外、有的朝里。
+       上一版按「朝里的面涂暗红」处理，结果整张脸都成了暗红色。
+       这里先把每块皮换算到世界坐标、去掉镜像，再把每个三角形都转成朝外（以头中心为准），最后合并法线。 */
+    const headCenter = new THREE.Vector3(0, 1.60, 0.0);
+    for (const o of headSkin) {
+      o.updateMatrixWorld(true);
+      const g0 = o.geometry;
+      const pos = g0.getAttribute('position');
+      const P = new Float32Array(pos.count * 3);
+      const v = new THREE.Vector3();
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld);
+        P[i * 3] = v.x; P[i * 3 + 1] = v.y; P[i * 3 + 2] = v.z;
+      }
+      let idx;
+      if (g0.index) idx = Uint32Array.from(g0.index.array);
+      else { idx = new Uint32Array(pos.count); for (let i = 0; i < pos.count; i++) idx[i] = i; }
+      const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), cen = new THREE.Vector3();
+      for (let t = 0; t < idx.length; t += 3) {
+        a.fromArray(P, idx[t] * 3); b.fromArray(P, idx[t + 1] * 3); c.fromArray(P, idx[t + 2] * 3);
+        cen.copy(a).add(b).add(c).multiplyScalar(1 / 3).sub(headCenter);
+        b.sub(a); c.sub(a); b.cross(c);
+        if (b.dot(cen) < 0) { const tmp = idx[t + 1]; idx[t + 1] = idx[t + 2]; idx[t + 2] = tmp; }
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(P, 3));
+      g.setIndex(new THREE.BufferAttribute(idx, 1));
+      weldNormals(g);
+      g.computeBoundingBox(); g.computeBoundingSphere();
+      o.geometry = g;
+      scene.add(o);
+      o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.set(1, 1, 1);
+      o.updateMatrixWorld(true);
+      o.userData.weld = true;
+    }
     done();
   }
 
-  loader.load(base + 'muscles.glb', onMuscle, undefined, () => fail('肌肉模型没打开。请用「启动.command」，不要直接双击网页。'));
-  loader.load(base + 'skeleton.glb', onBone, undefined, () => fail('骨骼模型没打开。请用「启动.command」。'));
+  loader.load(base + 'ecorche.glb', onEcorche, undefined, () => fail('肌肉和骨骼模型（ecorche.glb）没打开。请用「启动.command」，不要直接双击网页。'));
+  loader.load(base + 'diaphragm.glb', onDiaphragm, undefined, () => fail('膈肌模型（diaphragm.glb）没打开。请用「启动.command」。'));
   loader.load(base + 'skin.glb', onSkin, undefined, () => fail('皮肤模型没打开。请用「启动.command」。'));
 
   /* 朝前：腹直肌中心减去膈肌中心，去掉上下。模型里这根方向大约是 +Z。腹直肌不再往前挪。 */
@@ -585,6 +1235,9 @@
     dc.multiplyScalar(1 / steadyMeshes.length);
     const anterior = rc.sub(dc);
     anterior.y = 0;
+    /* 膈肌是另一套模型的，中心偏了 4 毫米，算出来的「朝前」歪了约 2.6°，剪腹直肌前面的腱膜会一边多一边少。
+       Écorché 左右完全对称，朝前就是 +Z。 */
+    anterior.x = 0;
     if (anterior.lengthSq() < 1e-8) return;
     anterior.normalize();
     anteriorWorld.copy(anterior);
@@ -601,7 +1254,7 @@
     if (lateral.lengthSq() < 1e-8) { el.dataset.rectusCut = '没有侧向'; return; }
     lateral.normalize();
     const rectus = pulseMeshes.filter(o => o.userData.rectus);
-    const sheets = pulseMeshes.filter(o => !o.userData.rectus);
+    const sheets = pulseMeshes.filter(o => !o.userData.rectus).concat(coverSheets);
     const samples = [];
     const v = new THREE.Vector3();
     for (const o of rectus) {
@@ -634,7 +1287,12 @@
       const s = arr.slice().sort(function (a, b) { return a - b; });
       return s[Math.min(s.length - 1, Math.floor(p * (s.length - 1)))];
     }
-    const xLim = lats.map(a => pct(a, 0.9));
+    const xLim0 = lats.map(a => pct(a, 0.9));
+    /* 每层外侧边取上下相邻三层里最宽的，剪口顺着腹直肌外缘走，不一层一层跳。 */
+    const xLim = xLim0.map((x, i) => {
+      const xs = [xLim0[i - 1], x, xLim0[i + 1]].filter(z => z != null);
+      return xs.length ? Math.max.apply(null, xs) : null;
+    });
     const zFront = deps.map(a => pct(a, 0.9));
     let cut = 0;
     const a = new THREE.Vector3();
@@ -659,14 +1317,14 @@
         let drop = false;
         if (t >= 0 && t <= 1) {
           const bi = Math.min(bins - 1, Math.floor(t * bins));
-          if (lats[bi].length >= 8 && xLim[bi] != null && cx < xLim[bi] * 0.88 && cz > zFront[bi] - 0.004) drop = true;
+          if (lats[bi].length >= 8 && xLim[bi] != null && zFront[bi] != null && cx < xLim[bi] && cz > zFront[bi] - 0.012) drop = true;
         }
         if (drop) dropped++;
         else keep.push(src[i], src[i + 1], src[i + 2]);
       }
       if (dropped > src.length / 3 * 0.72) {
         el.dataset.rectusCut = '剪太多，已留下';
-        return;
+        continue;
       }
       const geom = o.geometry.clone();
       geom.setIndex(keep);
@@ -677,343 +1335,6 @@
   }
 
   /* 下颌绕髁突转开。牙齿是单独的网格，必须跟下颌用同一根轴，不然牙留在咬合里。 */
-  function openMouth() {
-    scene.updateMatrixWorld(true);
-    const jaw = jawMeshes.filter(o => KEY(o.name).startsWith('mandible') || KEY(o.parent && o.parent.name).startsWith('mandible'))
-      .sort((a, b) => b.geometry.attributes.position.count - a.geometry.attributes.position.count)[0];
-    if (!jaw) { document.documentElement.dataset.jawWhy = '没有下颌'; return; }
-    if (anteriorWorld.lengthSq() < 0.5) {
-      document.documentElement.dataset.jawWhy = '没有朝前';
-      return;
-    }
-    const pos = jaw.geometry.attributes.position;
-    const v = new THREE.Vector3();
-    let yMax = -Infinity;
-    const worlds = [];
-    for (let i = 0; i < pos.count; i++) {
-      v.set(pos.getX(i), pos.getY(i), pos.getZ(i)).applyMatrix4(jaw.matrixWorld);
-      worlds.push(v.clone());
-      if (v.y > yMax) yMax = v.y;
-    }
-    /* 下颌最高的是喙突，在前面。真正的铰链是靠后的髁突。绕喙突转，嘴几乎张不开。 */
-    let yMin = Infinity;
-    for (const p of worlds) if (p.y < yMin) yMin = p.y;
-    const yCond = yMax - (yMax - yMin) * 0.28;
-    let back = null;
-    let backA = Infinity;
-    for (const p of worlds) {
-      if (p.y < yCond) continue;
-      const a = anteriorWorld.dot(p);
-      if (a < backA) { backA = a; back = p; }
-    }
-    const hinge = new THREE.Vector3();
-    let nHinge = 0;
-    for (const p of worlds) {
-      if (!back || p.distanceTo(back) > 0.01) continue;
-      hinge.add(p);
-      nHinge++;
-    }
-    if (!nHinge) { document.documentElement.dataset.jawWhy = '没有铰链'; return; }
-    hinge.multiplyScalar(1 / nHinge);
-    const yCut = yMin + (yMax - yMin) * 0.15;
-    let chin = null;
-    let bestA = -Infinity;
-    for (const p of worlds) {
-      if (p.y > yCut) continue;
-      const a = anteriorWorld.dot(p);
-      if (a > bestA) { bestA = a; chin = p; }
-    }
-    if (!chin) { document.documentElement.dataset.jawWhy = '没有下巴'; return; }
-    const axis = new THREE.Vector3().crossVectors(anteriorWorld, new THREE.Vector3(0, 1, 0));
-    if (axis.lengthSq() < 1e-8) axis.set(1, 0, 0);
-    axis.normalize();
-    const angle = 0.95;
-    const dropOf = (sign) => {
-      const turned = chin.clone().sub(hinge);
-      turned.applyAxisAngle(axis, sign * angle);
-      return chin.y - turned.add(hinge).y;
-    };
-    const sign = dropOf(1) >= dropOf(-1) ? 1 : -1;
-    const spin = new THREE.Matrix4().makeTranslation(hinge.x, hinge.y, hinge.z)
-      .multiply(new THREE.Matrix4().makeRotationAxis(axis, sign * angle))
-      .multiply(new THREE.Matrix4().makeTranslation(-hinge.x, -hinge.y, -hinge.z));
-    /* 写进顶点，不改网格自身的旋转。这套骨头的父级带镜像，分解旋转会转完又弹回去。 */
-    const into = new THREE.Matrix4();
-    const inv = new THREE.Matrix4();
-    for (const o of jawMeshes.concat(jawSkin)) {
-      o.updateMatrixWorld(true);
-      const src = o.geometry.attributes.position;
-      const arr = new Float32Array(src.count * 3);
-      inv.copy(o.matrixWorld).invert();
-      into.copy(inv).multiply(spin).multiply(o.matrixWorld);
-      for (let i = 0; i < src.count; i++) {
-        v.set(src.getX(i), src.getY(i), src.getZ(i)).applyMatrix4(into);
-        const i3 = i * 3;
-        arr[i3] = v.x;
-        arr[i3 + 1] = v.y;
-        arr[i3 + 2] = v.z;
-      }
-      const geom = o.geometry.clone();
-      geom.setAttribute('position', new THREE.BufferAttribute(arr, 3));
-      geom.computeVertexNormals();
-      geom.boundingBox = null;
-      geom.boundingSphere = null;
-      geom.computeBoundingBox();
-      geom.computeBoundingSphere();
-      o.geometry = geom;
-    }
-    jaw.updateMatrixWorld(true);
-    const pos2 = jaw.geometry.attributes.position;
-    let yAfter = Infinity;
-    let aAfter = -Infinity;
-    for (let i = 0; i < pos2.count; i += 2) {
-      v.set(pos2.getX(i), pos2.getY(i), pos2.getZ(i)).applyMatrix4(jaw.matrixWorld);
-      if (v.y > yMin + (yMax - yMin) * 0.25) continue;
-      const a = anteriorWorld.dot(v);
-      if (a > aAfter) { aAfter = a; yAfter = v.y; }
-    }
-    const drop = chin.y - yAfter;
-    document.documentElement.dataset.jawDrop = drop.toFixed(4);
-    document.documentElement.dataset.jawSign = String(sign);
-    document.documentElement.dataset.jawN = String(jawMeshes.length);
-    document.documentElement.dataset.jawWhy = '转了 ' + jaw.geometry.attributes.position.count + ' 点';
-  }
-
-  /* 头壳按头骨每层最外半径旋出来，再向外让出大约半厘米。不把区域皮放大。嘴是前脸挖掉的椭圆，口腔缩在开口里面。 */
-  function buildGlassHead() {
-    const el = document.documentElement;
-    if (anteriorWorld.lengthSq() < 0.5) { el.dataset.headShell = '没有朝前'; return; }
-    if (!craniumMeshes.length) { el.dataset.headShell = '没有头骨'; return; }
-    const fwd = anteriorWorld.clone();
-    fwd.y = 0;
-    if (fwd.lengthSq() < 1e-8) { el.dataset.headShell = '没有朝前'; return; }
-    fwd.normalize();
-    const up = new THREE.Vector3(0, 1, 0);
-    /* 侧向 = 上 × 朝前。朝前是 +Z 时侧向为 +X。头左右对称。 */
-    const lateral = new THREE.Vector3().crossVectors(up, fwd);
-    if (lateral.lengthSq() < 1e-8) lateral.set(1, 0, 0);
-    lateral.normalize();
-    const v = new THREE.Vector3();
-    let minL = Infinity, maxL = -Infinity, minF = Infinity, maxF = -Infinity;
-    let minU = Infinity, maxU = -Infinity;
-    function scan(list, intoRadius) {
-      for (const o of list) {
-        const pos = o.geometry && o.geometry.attributes && o.geometry.attributes.position;
-        if (!pos || !pos.count) continue;
-        o.updateMatrixWorld(true);
-        const step = Math.max(1, Math.floor(pos.count / 2800));
-        for (let i = 0; i < pos.count; i += step) {
-          v.set(pos.getX(i), pos.getY(i), pos.getZ(i)).applyMatrix4(o.matrixWorld);
-          const L = lateral.dot(v);
-          const F = fwd.dot(v);
-          const U = v.y;
-          if (!intoRadius) {
-            if (L < minL) minL = L;
-            if (L > maxL) maxL = L;
-            if (F < minF) minF = F;
-            if (F > maxF) maxF = F;
-            if (U < minU) minU = U;
-            if (U > maxU) maxU = U;
-          }
-        }
-      }
-    }
-    scan(craniumMeshes, false);
-    const jaw = jawMeshes.filter(o => KEY(o.name).startsWith('mandible') || KEY((o.parent && o.parent.name) || '').startsWith('mandible'))
-      .sort((a, b) => b.geometry.attributes.position.count - a.geometry.attributes.position.count)[0];
-    if (jaw) {
-      const pos = jaw.geometry.attributes.position;
-      jaw.updateMatrixWorld(true);
-      for (let i = 0; i < pos.count; i += 2) {
-        v.set(pos.getX(i), pos.getY(i), pos.getZ(i)).applyMatrix4(jaw.matrixWorld);
-        if (v.y < minU) minU = v.y;
-      }
-    }
-    if (!(maxU > minU) || !(maxL > minL) || !(maxF > minF)) { el.dataset.headShell = '头骨没有范围'; return; }
-    const centerL = (minL + maxL) * 0.5;
-    const centerF = (minF + maxF) * 0.5;
-    const y0 = minU - 0.006;
-    const y1 = maxU + 0.008;
-    const halfU = (y1 - y0) * 0.5;
-    const centerU = (y0 + y1) * 0.5;
-    const halfL0 = Math.max((maxL - minL) * 0.5, 1e-4);
-    const halfF0 = Math.max((maxF - minF) * 0.5, 1e-4);
-    const bins = 24;
-    const maxR = new Array(bins).fill(0);
-    function radiusOf(list) {
-      for (const o of list) {
-        const pos = o.geometry && o.geometry.attributes && o.geometry.attributes.position;
-        if (!pos || !pos.count) continue;
-        o.updateMatrixWorld(true);
-        const step = Math.max(1, Math.floor(pos.count / 2800));
-        for (let i = 0; i < pos.count; i += step) {
-          v.set(pos.getX(i), pos.getY(i), pos.getZ(i)).applyMatrix4(o.matrixWorld);
-          const t = (v.y - y0) / (y1 - y0);
-          if (t < 0 || t > 1) continue;
-          const nl = (lateral.dot(v) - centerL) / halfL0;
-          const nf = (fwd.dot(v) - centerF) / halfF0;
-          const r = Math.hypot(nl, nf);
-          if (r > 2.2) continue;
-          const b = Math.min(bins - 1, Math.floor(t * bins));
-          if (r > maxR[b]) maxR[b] = r;
-        }
-      }
-    }
-    radiusOf(craniumMeshes);
-    if (jaw) radiusOf([jaw]);
-    const filled = maxR.slice();
-    for (let i = 0; i < bins; i++) {
-      if (filled[i] > 0) continue;
-      let best = 0, dist = 99;
-      for (let j = 0; j < bins; j++) {
-        if (maxR[j] > 0 && Math.abs(i - j) < dist) { dist = Math.abs(i - j); best = maxR[j]; }
-      }
-      filled[i] = best;
-    }
-    const sm = filled.slice();
-    for (let i = 0; i < bins; i++) {
-      let m = 0;
-      for (let k = -1; k <= 1; k++) {
-        const j = i + k;
-        if (j >= 0 && j < bins) m = Math.max(m, filled[j]);
-      }
-      sm[i] = m + 0.13;
-    }
-    const pts = [new THREE.Vector2(Math.max(0.04, sm[0] * 0.42), -1)];
-    for (let i = 0; i < bins; i++) {
-      const y = ((i + 0.5) / bins) * 2 - 1;
-      pts.push(new THREE.Vector2(Math.max(sm[i], 0.04), y));
-    }
-    pts.push(new THREE.Vector2(Math.max(0.04, sm[bins - 1] * 0.36), 1));
-    function centroid(list) {
-      const acc = new THREE.Vector3();
-      let n = 0;
-      for (const o of list) {
-        const pos = o.geometry.attributes.position;
-        o.updateMatrixWorld(true);
-        for (let i = 0; i < pos.count; i += 2) {
-          v.set(pos.getX(i), pos.getY(i), pos.getZ(i)).applyMatrix4(o.matrixWorld);
-          acc.add(v);
-          n++;
-        }
-      }
-      return n ? acc.multiplyScalar(1 / n) : null;
-    }
-    const upC = centroid(upperIncisors);
-    const loC = centroid(lowerIncisors);
-    let mouthY = centerU - halfU * 0.28;
-    let mouthGap = 0.028;
-    const mouthAt = new THREE.Vector3();
-    if (upC && loC) {
-      mouthY = (upC.y + loC.y) * 0.5;
-      mouthGap = Math.max(Math.abs(upC.y - loC.y), 0.012);
-      mouthAt.copy(upC).add(loC).multiplyScalar(0.5);
-    } else if (upC || loC) {
-      mouthAt.copy(upC || loC);
-      mouthY = mouthAt.y;
-    } else {
-      mouthAt.copy(lateral).multiplyScalar(centerL);
-      mouthAt.y = mouthY;
-      mouthAt.addScaledVector(fwd, centerF);
-    }
-    const mouthNy = THREE.MathUtils.clamp((mouthY - centerU) / halfU, -0.78, 0.15);
-    const mouthHalfY = THREE.MathUtils.clamp((mouthGap * 0.72 + 0.012) / halfU, 0.14, 0.36);
-    const geom = new THREE.LatheGeometry(pts, 88);
-    if (!geom.index) { el.dataset.headShell = '壳没有索引'; return; }
-    const src = new Float32Array(geom.attributes.position.array);
-    const index = geom.index.array;
-    const keep = [];
-    for (let i = 0; i < index.length; i += 3) {
-      const ia = index[i], ib = index[i + 1], ic = index[i + 2];
-      const cx = (src[ia * 3] + src[ib * 3] + src[ic * 3]) / 3;
-      const cy = (src[ia * 3 + 1] + src[ib * 3 + 1] + src[ic * 3 + 1]) / 3;
-      const cz = (src[ia * 3 + 2] + src[ib * 3 + 2] + src[ic * 3 + 2]) / 3;
-      const horiz = Math.hypot(cx, cz) || 1;
-      const nx = cx / horiz;
-      const nz = cz / horiz;
-      const ex = nx / 0.56;
-      const ey = (cy - mouthNy) / mouthHalfY;
-      if (nz > 0.55 && ex * ex + ey * ey < 1) continue;
-      keep.push(ia, ib, ic);
-    }
-    geom.setIndex(keep);
-    const arr = new Float32Array(src.length);
-    const wpt = new THREE.Vector3();
-    const center = new THREE.Vector3();
-    center.copy(lateral).multiplyScalar(centerL);
-    center.y = centerU;
-    center.addScaledVector(fwd, centerF);
-    let shellFront = centerF;
-    for (let i = 0; i < src.length; i += 3) {
-      wpt.copy(center);
-      wpt.addScaledVector(lateral, src[i] * halfL0);
-      wpt.addScaledVector(up, src[i + 1] * halfU);
-      wpt.addScaledVector(fwd, src[i + 2] * halfF0);
-      arr[i] = wpt.x;
-      arr[i + 1] = wpt.y;
-      arr[i + 2] = wpt.z;
-      if (Math.abs(src[i + 1] - mouthNy) < mouthHalfY && src[i + 2] > 0) {
-        const f = fwd.dot(wpt);
-        if (f > shellFront) shellFront = f;
-      }
-    }
-    geom.setAttribute('position', new THREE.BufferAttribute(arr, 3));
-    geom.computeVertexNormals();
-    geom.computeBoundingBox();
-    geom.computeBoundingSphere();
-    const shell = new THREE.Mesh(geom, new THREE.MeshPhysicalMaterial({
-      color: 0xfff6ef,
-      roughness: 0.26,
-      metalness: 0.0,
-      clearcoat: 0.72,
-      clearcoatRoughness: 0.22,
-      emissive: 0xfff1e6,
-      emissiveIntensity: 0.1,
-      transparent: true,
-      opacity: 0.52,
-      depthWrite: false,
-      side: THREE.FrontSide,
-    }));
-    shell.name = 'glass-head';
-    shell.renderOrder = 2;
-    scene.add(shell);
-    const gap = mouthGap;
-    const cavGeom = new THREE.SphereGeometry(1, 32, 20);
-    const cp = cavGeom.attributes.position;
-    const cavArr = new Float32Array(cp.count * 3);
-    const cavC = mouthAt.clone();
-    cavC.addScaledVector(fwd, -0.004);
-    const hw = 0.036, hh = Math.max(gap * 0.62, 0.02), hd = 0.014;
-    const cavFront = fwd.dot(cavC) + hd;
-    if (cavFront > shellFront - 0.004) cavC.addScaledVector(fwd, (shellFront - 0.004) - cavFront);
-    for (let i = 0; i < cp.count; i++) {
-      wpt.copy(cavC);
-      wpt.addScaledVector(lateral, cp.getX(i) * hw);
-      wpt.addScaledVector(up, cp.getY(i) * hh);
-      wpt.addScaledVector(fwd, cp.getZ(i) * hd);
-      const i3 = i * 3;
-      cavArr[i3] = wpt.x;
-      cavArr[i3 + 1] = wpt.y;
-      cavArr[i3 + 2] = wpt.z;
-    }
-    cavGeom.setAttribute('position', new THREE.BufferAttribute(cavArr, 3));
-    cavGeom.computeVertexNormals();
-    cavGeom.computeBoundingBox();
-    cavGeom.computeBoundingSphere();
-    const cavity = new THREE.Mesh(cavGeom, new THREE.MeshStandardMaterial({
-      color: 0x080605, roughness: 1, metalness: 0, side: THREE.DoubleSide,
-    }));
-    cavity.name = 'oral-cavity';
-    cavity.renderOrder = 1;
-    scene.add(cavity);
-    el.dataset.headShell = 'lathe';
-    el.dataset.shellBox = [halfL0.toFixed(3), halfU.toFixed(3), halfF0.toFixed(3)].join(',');
-    el.dataset.mouthNy = mouthNy.toFixed(3);
-    el.dataset.mouthHalf = mouthHalfY.toFixed(3);
-    el.dataset.craniumN = String(craniumMeshes.length);
-    mouthWorld.copy(mouthAt);
-  }
-
   /* 嘴前一串气。唱的时候从牙前面喷出去，并跟着肚子同一频率抖。开头吸气时往回走。 */
   function buildAir() {
     if (airGroup || mouthWorld.lengthSq() < 0.01) return;
@@ -1043,6 +1364,8 @@
     if (airFwd.lengthSq() < 1e-8) return;
     airFwd.normalize();
     airSide.crossVectors(airUp, airFwd);
+    /* 头仰起来以后，气往前上方出去。 */
+    if (sculpted) airFwd.copy(mouthDir);
     if (airSide.lengthSq() < 1e-8) airSide.set(1, 0, 0);
     airSide.normalize();
     const lv = pulseLevel(t);
@@ -1077,42 +1400,32 @@
   function frameAbdomen() {
     placeRectusInFront();
     revealRectus();
-    const shut = new URLSearchParams(location.search).get('jaw') === '0';
-    if (!shut) openMouth();
-    buildGlassHead();
+    if (new URLSearchParams(location.search).get('pose') !== '0') sculptHead();
+    dressSkin();
     scene.updateMatrixWorld(true);
     const box = new THREE.Box3();
     scene.traverse(o => {
-      if (!o.isMesh || !o.visible) return;
+      if (!o.isMesh || !o.visible || o.userData.skin) return;
       box.expandByObject(o);
     });
     if (box.isEmpty()) return;
     const fullH = box.max.y - box.min.y;
-    /* 只留到腹直肌下缘。再往下是大腿根，斜着往上看会变成两腿中间。 */
-    let yCut = box.min.y + fullH * 0.47;
-    pulseMeshes.forEach(function (o) {
-      if (!o.userData.rectus) return;
-      const b = new THREE.Box3().setFromObject(o);
-      if (b.min.y < yCut) yCut = b.min.y - 0.03;
-    });
-    scene.traverse(function (o) {
-      if (!o.isMesh || !o.visible) return;
-      const b = new THREE.Box3().setFromObject(o);
-      if (b.max.y < yCut) o.visible = false;
-    });
-    box.min.y = Math.max(box.min.y, yCut);
-    const c = box.getCenter(new THREE.Vector3());
     const s = box.getSize(new THREE.Vector3());
-    /* 略从下往前看肚子和嘴，侧开约 28°，低头约 15°。不伸到两腿中间。
-       验算：anteriorWorld=(0,0,1) 时镜头方向约为 (0.46, -0.26, 0.85)。 */
+    /* 范例构图：头顶在标题下面，画面底边到大腿上段。
+       镜头从身体左前方约 24°、略低 9° 往上看，对着胸口下方。 */
+    const rc = new THREE.Vector3();
+    let rn = 0;
+    pulseMeshes.forEach(o => { if (o.userData.rectus) { rc.add(new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3())); rn++; } });
+    if (rn) rc.multiplyScalar(1 / rn); else box.getCenter(rc);
     const dir = anteriorWorld.clone();
     dir.y = 0;
     if (dir.lengthSq() < 1e-8) dir.set(0, 0, 1);
-    dir.normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), 0.50);
-    dir.multiplyScalar(Math.cos(0.26));
-    dir.y = -Math.sin(0.26);
-    const dist = s.y / (1.50 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
-    const look = new THREE.Vector3(c.x, c.y + s.y * 0.06, c.z);
+    dir.normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(24));
+    dir.multiplyScalar(Math.cos(THREE.MathUtils.degToRad(9)));
+    dir.y = -Math.sin(THREE.MathUtils.degToRad(9));
+    /* 和效果图同一个镜头：对着 (0, 1.20, 0)，距离 2.25 米。 */
+    const dist = 2.25;
+    const look = new THREE.Vector3(0, 1.20, 0);
     camera.position.copy(look).addScaledVector(dir, dist);
     camera.near = Math.max(dist / 80, 0.01);
     camera.far = dist * 30;
@@ -1126,8 +1439,291 @@
     document.documentElement.dataset.frameH = s.y.toFixed(3);
     const el = document.documentElement;
     $('count').textContent = '腹直肌留在原位。剪开盖住它的腱膜 '
-      + (el.dataset.rectusCut || '0') + ' 片。下巴降了 '
-      + (el.dataset.jawDrop || '0') + ' 米。';
+      + (el.dataset.rectusCut || '0') + ' 片。头：' + (el.dataset.sculpt || '没动') + '。';
+  }
+
+  /* ---------- 头像范例：仰头、侧转、张嘴，头罩一层磨砂玻璃 ----------
+     先在模型上找几个点：下颌髁突（张嘴的轴）、上下门牙（嘴缝）、寰椎（仰头的轴）、舌骨、第七颈椎。
+     然后把脖子以上所有网格的顶点按权重转过去，直接写进顶点。肩膀和身体不动。
+     模型朝前是 +Z，左右是 X。 */
+  const JAW_MAX = 0.30;    /* 嘴张到最大（「嘛」）时下巴转多少，弧度，约 17° */
+  const HEAD_TILT = 0.45;  /* 仰头，约 26° */
+  const HEAD_YAW = -0.30;  /* 头往身体右边转，约 17°，和范例一样脸朝画面左边 */
+  const mouthDir = new THREE.Vector3(0, 0, 1);
+  let sculpted = false;
+  /* 嘴会动：先算好三种形状（合嘴、张到最大、「咪」的咧嘴），每一帧按比例混合。
+     只改真的会动的那些顶点，手机上也跑得动。 */
+  const mouthRig = { meshes: [], move: null, mouth: null, headQ: new THREE.Quaternion(),
+    cavity: null, plug: null, tongue: null, last: '' };
+  function sculptHead() {
+    const el = document.documentElement;
+    scene.updateMatrixWorld(true);
+    /* 这几个点是在皮肤模型（skin.glb，Z-Anatomy）上量好的，单位米。脸用的是这张皮，所以张嘴、仰头都按它来。
+       hinge：下颌髁突，张嘴的转轴。mouth：嘴缝中间。pivot：寰椎顶，仰头的转轴。
+       hyoidLow：舌骨最低处，张嘴只带到这以上。neckLow：第七颈椎，脖子从这里开始弯。 */
+    const hinge = new THREE.Vector3(0, 1.5724, 0.0057);
+    const mouth = new THREE.Vector3(0, 1.527, 0.088);
+    const pivot = new THREE.Vector3(0, 1.553, -0.012);
+    const hyMin = 1.491;
+    const neckLow = 1.445;
+    /* 嘴角到髁突这条线以下跟下颌走。 */
+    const dm = mouth.clone().sub(hinge);
+    const cutN = new THREE.Vector3(0, dm.z, -dm.y).normalize();
+    if (cutN.y > 0) cutN.negate();
+    function soft(p) {
+      return smooth((p.y - (hyMin - 0.023)) / 0.03) * smooth((p.z + 0.01) / 0.05)
+        * (1 - smooth((Math.abs(p.x) - 0.075) / 0.02));
+    }
+    /* 整张脸用同一个连续的权重，脸颊是拉过去的，不会裂。
+       唇线以下 1、以上 0，中间 3 厘米慢慢过渡。只有嘴中间这一段，上下唇沿模型原来的唇缝分开：
+       下唇取 1，上唇取 0；到嘴角两边都回到同一个过渡值，嘴角是合上的，嘴张成圆形。 */
+    const FIELD_W = 0.03, CORNER_X = 0.008, CORNER_W = 0.014;
+    function jawW(p, mode) {
+      if (mode === 'rigid') return 1;
+      if (mode === 'none') return 0;
+      const sd = (p.x - mouth.x) * cutN.x + (p.y - mouth.y) * cutN.y + (p.z - mouth.z) * cutN.z;
+      const field = smooth((sd + FIELD_W / 2) / FIELD_W);
+      const taper = 1 - smooth((Math.abs(p.x) - CORNER_X) / CORNER_W);
+      let w = field;
+      if (mode === 'lower') w = Math.max(field, taper);
+      else if (mode === 'upper') w = Math.min(field, 1 - taper);
+      return w * soft(p);
+    }
+    function headW(p) {
+      const w = smooth((p.y - neckLow) / (pivot.y + 0.01 - neckLow));
+      const lat = 1 - smooth((Math.abs(p.x) - 0.075) / 0.05);
+      return w * Math.max(lat, smooth((p.y - (pivot.y - 0.033)) / 0.03));
+    }
+    /* 「咪」的嘴形：嘴角往两边拉 5 毫米、往上 2 毫米、往里 2 毫米，嘴周围 3 厘米以内的皮跟着走。 */
+    const spreadV = new THREE.Vector3();
+    function spreadOff(p) {
+      const ax = Math.abs(p.x);
+      const dy = p.y - mouth.y;
+      const f = Math.exp(-(dy * dy) / (2 * 0.016 * 0.016))
+        * smooth(ax / 0.026) * (1 - smooth((ax - 0.045) / 0.03))
+        * smooth((p.z - 0.03) / 0.03);
+      return spreadV.set(Math.sign(p.x) * 0.0055 * f, 0.0022 * f, -0.0018 * f);
+    }
+    const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0);
+    const q = new THREE.Quaternion(), q2 = new THREE.Quaternion();
+    function move(p, mode, jaw, spread) {
+      const wj = jaw ? jawW(p, mode) : 0;
+      if (spread && mode !== 'rigid' && mode !== 'none') p.addScaledVector(spreadOff(p), spread);
+      if (wj > 0) {
+        q.setFromAxisAngle(X, jaw * wj);
+        p.sub(hinge).applyQuaternion(q).add(hinge);
+      }
+      const wh = headW(p);
+      if (wh > 0) {
+        q.setFromAxisAngle(X, -HEAD_TILT * wh);
+        q2.setFromAxisAngle(Y, HEAD_YAW * wh);
+        p.sub(pivot).applyQuaternion(q).applyQuaternion(q2).add(pivot);
+      }
+    }
+    const v = new THREE.Vector3();
+    const inv = new THREE.Matrix4();
+    let moved = 0, live = 0, liveV = 0;
+    function shape(o, src, mode, jaw, spread) {
+      const arr = new Float32Array(src.count * 3);
+      for (let i = 0; i < src.count; i++) {
+        v.set(src.getX(i), src.getY(i), src.getZ(i)).applyMatrix4(o.matrixWorld);
+        move(v, mode, jaw, spread);
+        v.applyMatrix4(inv);
+        arr[i * 3] = v.x; arr[i * 3 + 1] = v.y; arr[i * 3 + 2] = v.z;
+      }
+      return arr;
+    }
+    function normalsOf(o, base, arr) {
+      const g = base.clone();
+      g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+      if (o.userData.weld) weldNormals(g); else g.computeVertexNormals();
+      return g.getAttribute('normal').array;
+    }
+    const list = [];
+    scene.traverse(o => { if (o.isMesh && o.geometry && o.geometry.attributes.position) list.push(o); });
+    for (const o of list) {
+      const b = new THREE.Box3().setFromObject(o);
+      if (b.max.y < neckLow || b.isEmpty()) continue;
+      const mode = o.userData.jaw || 'plane';
+      o.updateMatrixWorld(true);
+      inv.copy(o.matrixWorld).invert();
+      const src = o.geometry.attributes.position;
+      const C = shape(o, src, mode, 0, 0);
+      const geom = o.geometry.clone();
+      geom.setAttribute('position', new THREE.BufferAttribute(C, 3));
+      if (o.userData.weld) weldNormals(geom); else geom.computeVertexNormals();
+      geom.boundingBox = null; geom.boundingSphere = null;
+      geom.computeBoundingBox(); geom.computeBoundingSphere();
+      moved++;
+      /* 张嘴和咧嘴各算一次。离嘴远的网格两种形状都和合嘴一样，就不用每帧改。 */
+      const O = shape(o, src, mode, JAW_MAX, 0);
+      const Sp = shape(o, src, mode, 0, 1);
+      const idx = [];
+      for (let i = 0; i < src.count; i++) {
+        const i3 = i * 3;
+        const d = Math.abs(O[i3] - C[i3]) + Math.abs(O[i3 + 1] - C[i3 + 1]) + Math.abs(O[i3 + 2] - C[i3 + 2])
+          + Math.abs(Sp[i3] - C[i3]) + Math.abs(Sp[i3 + 1] - C[i3 + 1]) + Math.abs(Sp[i3 + 2] - C[i3 + 2]);
+        if (d > 1e-7) idx.push(i);
+      }
+      o.geometry = geom;
+      if (!idx.length) continue;
+      const nC = Float32Array.from(geom.getAttribute('normal').array);
+      const nO = normalsOf(o, geom, O);
+      const nS = normalsOf(o, geom, Sp);
+      /* 法线会动的点比位置会动的点多一圈（邻边被拉动），单独记。 */
+      const nIdx = [];
+      for (let i = 0; i < src.count; i++) {
+        const i3 = i * 3;
+        const d = Math.abs(nO[i3] - nC[i3]) + Math.abs(nO[i3 + 1] - nC[i3 + 1]) + Math.abs(nO[i3 + 2] - nC[i3 + 2])
+          + Math.abs(nS[i3] - nC[i3]) + Math.abs(nS[i3 + 1] - nC[i3 + 1]) + Math.abs(nS[i3 + 2] - nC[i3 + 2]);
+        if (d > 1e-5) nIdx.push(i);
+      }
+      const pick = (ids, A, B) => { const out = new Float32Array(ids.length * 3); ids.forEach((i, k) => { out[k * 3] = A[i * 3] - B[i * 3]; out[k * 3 + 1] = A[i * 3 + 1] - B[i * 3 + 1]; out[k * 3 + 2] = A[i * 3 + 2] - B[i * 3 + 2]; }); return out; };
+      const keep = (ids, A) => { const out = new Float32Array(ids.length * 3); ids.forEach((i, k) => { out[k * 3] = A[i * 3]; out[k * 3 + 1] = A[i * 3 + 1]; out[k * 3 + 2] = A[i * 3 + 2]; }); return out; };
+      mouthRig.meshes.push({
+        o, idx: Uint32Array.from(idx), C: keep(idx, C), dO: pick(idx, O, C), dS: pick(idx, Sp, C),
+        nIdx: Uint32Array.from(nIdx), nC: keep(nIdx, nC), dnO: pick(nIdx, nO, nC), dnS: pick(nIdx, nS, nC),
+      });
+      o.frustumCulled = false;
+      live++; liveV += idx.length;
+    }
+    mouthRig.move = move;
+    mouthRig.mouth = mouth;
+    q.setFromAxisAngle(X, -HEAD_TILT); q2.setFromAxisAngle(Y, HEAD_YAW);
+    mouthRig.headQ.copy(q2).multiply(q);
+    /* 口腔：上下门牙中间往里一点，一块暗色椭球；后面再塞一块更大的暗色，挡住嘴角细缝后面的脖子。
+       舌头：一块暗粉色的扁椭球，贴着下牙后面，跟着下巴走。「咪」时抬高，「嘛」时平放在下面。 */
+    const darkMouth = matchMat({ color: 0x241010, mode: 'dark' });
+    mouthRig.cavity = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), darkMouth);
+    mouthRig.cavity.name = 'oral-cavity';
+    mouthRig.plug = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), darkMouth);
+    mouthRig.plug.scale.set(0.036, 0.020, 0.028);
+    mouthRig.plug.name = 'mouth-plug';
+    mouthRig.tongue = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20),
+      matchMat({ color: 0xb05a5e, bright: 0.9, spec: 0.3, rim: 0.12 }));
+    mouthRig.tongue.name = 'tongue';
+    [mouthRig.cavity, mouthRig.plug, mouthRig.tongue].forEach(m => { m.frustumCulled = false; scene.add(m); });
+    sculpted = true;
+    applyMouth(0, true);
+    el.dataset.sculpt = moved + ' 块，会动的 ' + live + ' 块 / ' + liveV + ' 点';
+  }
+
+  /* ---------- 嘴跟着唱 ----------
+     咪：牙几乎合上，嘴角往两边拉，舌头抬高。嘛：下巴张大，嘴角放松，舌头平放。
+     每个音头下巴再往下弹一下（跟肚子用同一条 pulseLevel）。开头吸气时嘴微张，长音保持，唱完慢慢合上。 */
+  const VOWEL = {
+    '咪': { open: 0.30, spread: 1, tongue: 1 },
+    '嘛': { open: 0.95, spread: 0, tongue: 0 },
+  };
+  const REST_MOUTH = { open: 0, spread: 0, tongue: 0.4 };
+  const mouthKeys = (function (c) {
+    const keys = [Object.assign({ t: 0, tr: 0.01 }, REST_MOUTH)];
+    const first = c.pulses.length ? c.pulses[0].t : c.hold.t;
+    keys.push({ t: Math.max(0.05, first - 1.4), tr: 0.9, open: 0.35, spread: 0, tongue: 0.2 });
+    let prev = null;
+    c.pulses.forEach(p => {
+      if (p.syl === prev) return;
+      prev = p.syl;
+      keys.push(Object.assign({ t: p.t - 0.10, tr: 0.10 }, VOWEL[p.syl] || VOWEL['嘛']));
+    });
+    keys.push(Object.assign({ t: c.hold.t + c.hold.dur, tr: 0.45 }, REST_MOUTH));
+    return keys;
+  })(cfg);
+  function mouthAt(t) {
+    let k = 0;
+    for (let i = 0; i < mouthKeys.length; i++) if (t >= mouthKeys[i].t) k = i;
+    const cur = mouthKeys[k];
+    const prev = mouthKeys[Math.max(0, k - 1)];
+    const b = k === 0 ? 1 : smooth((t - cur.t) / cur.tr);
+    const out = {
+      open: prev.open + (cur.open - prev.open) * b,
+      spread: prev.spread + (cur.spread - prev.spread) * b,
+      tongue: prev.tongue + (cur.tongue - prev.tongue) * b,
+    };
+    out.open = Math.min(1.15, out.open + 0.14 * pulseLevel(t));
+    return out;
+  }
+  const mUp = new THREE.Vector3(), mLo = new THREE.Vector3(), mCav = new THREE.Vector3();
+  function applyMouth(t, force) {
+    if (!sculpted) return;
+    const m = mouthAt(t);
+    const kO = m.open, kS = m.spread;
+    const key = kO.toFixed(3) + ',' + kS.toFixed(3) + ',' + m.tongue.toFixed(3);
+    if (key === mouthRig.last && !force) return;
+    mouthRig.last = key;
+    for (const r of mouthRig.meshes) {
+      const pos = r.o.geometry.attributes.position.array;
+      const nor = r.o.geometry.attributes.normal.array;
+      for (let k = 0, n = r.idx.length; k < n; k++) {
+        const i3 = r.idx[k] * 3, k3 = k * 3;
+        pos[i3] = r.C[k3] + kO * r.dO[k3] + kS * r.dS[k3];
+        pos[i3 + 1] = r.C[k3 + 1] + kO * r.dO[k3 + 1] + kS * r.dS[k3 + 1];
+        pos[i3 + 2] = r.C[k3 + 2] + kO * r.dO[k3 + 2] + kS * r.dS[k3 + 2];
+      }
+      for (let k = 0, n = r.nIdx.length; k < n; k++) {
+        const i3 = r.nIdx[k] * 3, k3 = k * 3;
+        const x = r.nC[k3] + kO * r.dnO[k3] + kS * r.dnS[k3];
+        const y = r.nC[k3 + 1] + kO * r.dnO[k3 + 1] + kS * r.dnS[k3 + 1];
+        const z = r.nC[k3 + 2] + kO * r.dnO[k3 + 2] + kS * r.dnS[k3 + 2];
+        const l = Math.hypot(x, y, z) || 1;
+        nor[i3] = x / l; nor[i3 + 1] = y / l; nor[i3 + 2] = z / l;
+      }
+      r.o.geometry.attributes.position.needsUpdate = true;
+      r.o.geometry.attributes.normal.needsUpdate = true;
+    }
+    /* 口腔和舌头跟着上下唇走：上唇、下唇各取嘴缝中间上下 3 毫米的一点，按同样的方式移动。
+       口腔是两唇中间往里 3.6 厘米的暗色椭球，高度跟着嘴张开的大小变；舌头贴在下唇里面 1 厘米。 */
+    const jaw = JAW_MAX * kO;
+    const mp = mouthRig.mouth;
+    mUp.set(mp.x, mp.y + 0.003, mp.z); mouthRig.move(mUp, 'upper', jaw, kS);
+    mLo.set(mp.x, mp.y - 0.003, mp.z); mouthRig.move(mLo, 'lower', jaw, kS);
+    mCav.copy(mUp).add(mLo).multiplyScalar(0.5);
+    const hq = mouthRig.headQ;
+    const half = Math.max(0.5 * mUp.distanceTo(mLo) * 0.95, 0.003);
+    const cav = mouthRig.cavity;
+    cav.scale.set(0.021 + 0.004 * kS, half, 0.022);
+    cav.quaternion.copy(hq);
+    cav.position.copy(mCav).add(new THREE.Vector3(0, 0, -0.036).applyQuaternion(hq));
+    const plug = mouthRig.plug;
+    plug.quaternion.copy(hq);
+    plug.position.copy(mUp).add(new THREE.Vector3(0, -0.012, -0.048).applyQuaternion(hq));
+    const tg = mouthRig.tongue;
+    tg.quaternion.copy(hq);
+    tg.scale.set(0.017, 0.0065, 0.012);
+    tg.position.copy(mLo).add(new THREE.Vector3(0, 0.006 + 0.003 * m.tongue, -0.011).applyQuaternion(hq));
+    /* 气从嘴里往脸朝的方向出去。 */
+    mouthDir.set(0, 0, 1).applyQuaternion(hq).normalize();
+    mouthWorld.copy(mCav).addScaledVector(mouthDir, 0.025);
+  }
+
+  /* 人脸：不透明、光滑的冷白色，轮廓一圈亮边。皮的里面（从嘴缝里看进去的那面）是暗红色。 */
+  function faceMat() {
+    const m = new THREE.MeshPhysicalMaterial({
+      color: 0xdee8f2, roughness: 0.28, metalness: 0, clearcoat: 0.75, clearcoatRoughness: 0.18,
+      side: THREE.DoubleSide,
+    });
+    const rimColor = new THREE.Color(0xf0f8ff);
+    m.onBeforeCompile = function (sh) {
+      sh.uniforms.uRim = { value: rimColor };
+      sh.fragmentShader = 'uniform vec3 uRim;\n' + sh.fragmentShader
+        .replace('#include <emissivemap_fragment>',
+          '#include <emissivemap_fragment>\n'
+          + '  float rimF = 1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0);\n'
+          + '  totalEmissiveRadiance += uRim * 0.5 * pow(rimF, 2.2);')
+        .replace('#include <dithering_fragment>',
+          '#include <dithering_fragment>\n  if (!gl_FrontFacing) gl_FragColor = vec4(0.16, 0.07, 0.07, 1.0);');
+    };
+    m.customProgramCacheKey = function () { return 'face'; };
+    return m;
+  }
+  /* 头：人脸。脖子以下：透明玻璃，只剩轮廓一圈亮边。 */
+  function dressSkin() {
+    if (new URLSearchParams(location.search).get('skin') === '0') return;
+    const headMat = matchMat({ color: 0xd6e6f5, mode: 'glass', back: 0x281212 });
+    for (const o of headSkin) { o.material = headMat; o.visible = true; }
+    /* 身上那层玻璃皮不用了：Écorché 的身体比 Z-Anatomy 的皮靠前约 2 厘米，叠上去会多一圈错位的影子。
+       skin.glb 里现在只留脸。 */
+    document.documentElement.dataset.skinN = headSkin.length + '+' + bodySkin.length;
   }
 
   /* 肌腹沿身体左右变厚，不沿 anteriorWorld 往镜头推。anteriorWorld 只用来把「左右」从前后里分出来。 */
@@ -1201,7 +1797,9 @@
         if (sideLen < 1e-5) continue;
         const edge = Math.min(1, sideLen / 0.045);
         const reach = o.userData.rectus ? 1 : Math.exp(-Math.pow(sideLen / 0.11, 2));
-        const mag = amp * (o.userData.rectus ? 1 : 0.62) * shell * belly * reach * edge;
+        /* 腱和腱膜（顶点色淡的地方）几乎不鼓，鼓的是肉。 */
+        const meat = o.userData.tendonS ? 1 - 0.8 * o.userData.tendonS[i] : 1;
+        const mag = amp * (o.userData.rectus ? 1 : 0.62) * shell * belly * reach * edge * meat;
         side.multiplyScalar(mag / sideLen);
         off[i * 3] = side.x;
         off[i * 3 + 1] = side.y;
@@ -1520,6 +2118,7 @@
     const shake = lv > 0.04 ? Math.sin(t * Math.PI * 2 * hz) : 0;
     if (!q.has('shape')) applyLevel(Math.max(0, Math.min(1, lv * (1 + shake * 0.25))));
     applyOffsets(pulseMeshes, Math.max(0, lv * (1 + shake * 0.92)));
+    applyMouth(t);
     placeAir(t);
     applyOffsets(steadyMeshes, diaphragmLevel(t));
     document.documentElement.dataset.bulgeNow = lateralNow().toFixed(4);
@@ -1530,5 +2129,14 @@
   requestAnimationFrame(tick);
 })();
 </script>
-</body>
-</html>
+<script>
+/* 离线：第一次打开以后，页面、模型和声音都存在手机里，下次没网也能打开。只在网址是 https 时启用。 */
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+
+
+</body></html>
