@@ -24,7 +24,7 @@
     height: min(calc(100vh - 76px), 920px);
     aspect-ratio: 9 / 16;
     position: relative;
-    background: radial-gradient(ellipse 75% 60% at 50% 42%, #f2f4f6 0%, #dcdfe3 55%, #afb6bd 100%);
+    background: radial-gradient(ellipse 75% 60% at 50% 42%, #c9cbce 0%, #b6b8bc 55%, #8f9296 100%);
     overflow: hidden;
     flex: none;
     box-shadow: 0 14px 40px rgba(40, 36, 30, .16);
@@ -292,7 +292,7 @@
      亮度 = 底色 × (0.62 × 受光 + 0.38 × (0.55 + 0.45 × 法线朝上)) × bright，最后整体略提亮（1/1.1 次方）。
      法线总是先翻到朝向镜头的一面，模型里面朝外、朝里的面都按同样的光算。
      back：给不透明的脸用，从里面看到的那一面直接涂成暗红，嘴里不会透出白色。 */
-  const MATCH_LIGHT = new THREE.Vector3(0.55, 1.7, 2.2).normalize();
+  const MATCH_LIGHT = new THREE.Vector3(-0.7, 1.4, 1.5).normalize();
   const MATCH_VS = [
     'varying vec3 vN;', 'varying vec3 vW;', 'varying vec3 vC;',
     'void main() {',
@@ -307,23 +307,40 @@
     '  gl_Position = projectionMatrix * viewMatrix * w;',
     '}',
   ].join('\n');
+  /* 光线照着范例视频调：主光从左上前方来，偏暖；环境光上冷下暗；肉色压暗一点，再罩一层冷灰的雾，
+     越靠轮廓雾越浓，像隔着一层玻璃皮。脸和骨头走「玻璃」那一路：冷白、亮边更强。
+     嘴里那一面涂暗红：主要看法线是不是背着镜头，不全靠 gl_FrontFacing——有些安卓手机的显卡这个值不可靠，脸上会出现暗红斑。 */
   const MATCH_FS = [
-    'uniform vec3 uColor;', 'uniform vec3 uEm;', 'uniform float uEmI;', 'uniform vec3 uLight;',
-    'uniform float uBright;', 'uniform float uSpec;', 'uniform vec3 uRimC;', 'uniform float uRim;', 'uniform float uRimP;',
+    'uniform vec3 uColor;', 'uniform vec3 uEm;', 'uniform float uEmI;', 'uniform vec3 uLight;', 'uniform float uMode;',
     'uniform vec3 uBack;', 'uniform float uUseBack;', 'uniform float uOpacity;',
     'varying vec3 vN;', 'varying vec3 vW;', 'varying vec3 vC;',
     'void main() {',
     '  vec3 v = normalize(cameraPosition - vW);',
     '  vec3 n = normalize(vN);',
     '  float ndv = dot(n, v);',
+    '  float ndv0 = ndv;',
     '  if (ndv < 0.0) { n = -n; ndv = -ndv; }',
-    '  float lam = clamp(dot(n, uLight), 0.0, 1.0) * 0.62 + 0.38 * (0.55 + 0.45 * n.y);',
-    '  vec3 h = normalize(v + uLight);',
-    '  float sp = pow(clamp(dot(n, h), 0.0, 1.0), 40.0) * uSpec;',
-    '  float rim = pow(clamp(1.0 - ndv, 0.0, 1.0), uRimP);',
-    '  vec3 c = vC * uColor * lam * uBright + vec3(sp) + uRimC * rim * uRim + uEm * uEmI;',
-    '  if (uUseBack > 0.5 && !gl_FrontFacing) c = uBack;',
-    '  gl_FragColor = vec4(pow(clamp(c, 0.0, 1.0), vec3(1.0 / 1.1)), uOpacity);',
+    '  float d = dot(n, uLight);',
+    '  float wrap = pow(clamp((d + 0.3) / 1.3, 0.0, 1.0), 1.2);',
+    '  vec3 amb = mix(vec3(0.34, 0.32, 0.36), vec3(0.66, 0.74, 0.86), 0.5 + 0.5 * n.y);',
+    '  float g = 1.0 - clamp(ndv, 0.0, 1.0);',
+    '  float nh = clamp(dot(n, normalize(v + uLight)), 0.0, 1.0);',
+    '  vec3 keyC = vec3(1.0, 0.93, 0.84);',
+    '  vec3 rimC = vec3(0.74, 0.84, 0.95);',
+    '  vec3 base = vC * uColor;',
+    '  vec3 c;',
+    '  if (uMode < 0.5) {',
+    '    c = base * (keyC * wrap * 0.65 + amb * 0.40) * (1.0 - 0.30 * pow(g, 1.5));',
+    '    c += vec3(pow(nh, 22.0) * 0.15) + rimC * pow(g, 3.2) * 0.45;',
+    '    c = mix(c, vec3(0.70, 0.73, 0.78), clamp(0.15 + 0.30 * g * g, 0.0, 1.0));',
+    '  } else if (uMode < 1.5) {',
+    '    c = base * (keyC * wrap * 0.45 + amb * 0.62) + vec3(pow(nh, 40.0) * 0.35) + rimC * pow(g, 2.4) * 0.55;',
+    '    if (uUseBack > 0.5 && (ndv0 < -0.2 || (!gl_FrontFacing && ndv0 < 0.0))) c = uBack;',
+    '  } else {',
+    '    c = base * (0.5 + 0.5 * wrap) * 0.55;',
+    '  }',
+    '  c += uEm * uEmI;',
+    '  gl_FragColor = vec4(clamp(c, 0.0, 1.0), uOpacity);',
     '}',
   ].join('\n');
   function matchMat(o) {
@@ -334,6 +351,7 @@
         uEm: { value: new THREE.Color(0x000000) },
         uEmI: { value: 0 },
         uLight: { value: MATCH_LIGHT },
+        uMode: { value: opt.mode === 'glass' ? 1 : opt.mode === 'dark' ? 2 : 0 },
         uBright: { value: opt.bright == null ? 1.15 : opt.bright },
         uSpec: { value: opt.spec == null ? 0.18 : opt.spec },
         uRimC: { value: new THREE.Color(0.74, 0.84, 0.92) },
@@ -579,13 +597,13 @@
         if (tissue === 'tooth') { o.visible = false; continue; }
         /* 眼球：用 Écorché 的巩膜和角膜。 */
         if (tissue === 'eye') {
-          o.material = matchMat({ color: 0xdee8f0, rim: 0.4, spec: 0.5 });
+          o.material = matchMat({ color: 0xdee8f0, mode: 'glass' });
           continue;
         }
         /* 头用人脸，不露头骨。颅骨、下颌、鼻和耳的软骨都藏起来。 */
         if (cy > 1.49 && (tissue === 'cartilage' || HEAD_BONES.some(t => key.includes(t)))) { o.visible = false; continue; }
         /* 骨头：冷白，不透明，和效果图一样。 */
-        o.material = matchMat({ color: 0xcfe0ea, rim: 0.5 });
+        o.material = matchMat({ color: 0xcfe0ea, mode: 'glass' });
         continue;
       }
       /* 头里面的肉（脸上的表情肌、咀嚼肌、眼肌）被不透明的脸挡住，不画。 */
@@ -1065,7 +1083,7 @@
     mouthRig.headQ.copy(q2).multiply(q);
     /* 口腔：上下门牙中间往里一点，一块暗色椭球；后面再塞一块更大的暗色，挡住嘴角细缝后面的脖子。
        舌头：一块暗粉色的扁椭球，贴着下牙后面，跟着下巴走。「咪」时抬高，「嘛」时平放在下面。 */
-    const darkMouth = matchMat({ color: 0x241010, bright: 0.55, spec: 0, rim: 0 });
+    const darkMouth = matchMat({ color: 0x241010, mode: 'dark' });
     mouthRig.cavity = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), darkMouth);
     mouthRig.cavity.name = 'oral-cavity';
     mouthRig.plug = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), darkMouth);
@@ -1191,7 +1209,7 @@
   /* 头：人脸。脖子以下：透明玻璃，只剩轮廓一圈亮边。 */
   function dressSkin() {
     if (new URLSearchParams(location.search).get('skin') === '0') return;
-    const headMat = matchMat({ color: 0xdee8f2, rim: 0.55, rimP: 2.4, spec: 0.35, bright: 1.05, back: 0x281212 });
+    const headMat = matchMat({ color: 0xd6e6f5, mode: 'glass', back: 0x281212 });
     for (const o of headSkin) { o.material = headMat; o.visible = true; }
     /* 身上那层玻璃皮不用了：Écorché 的身体比 Z-Anatomy 的皮靠前约 2 厘米，叠上去会多一圈错位的影子。
        skin.glb 里现在只留脸。 */

@@ -1,6 +1,6 @@
 /* 离线缓存：学生第一次打开时，把页面、模型和声音都存进手机，以后没网也能打开。
    改了任何文件以后，把下面的 VERSION 改一个新名字（比如加个日期），学生下次联网打开就会换成新版。 */
-const VERSION = 'tiaoyin-2026-11-27a';
+const VERSION = 'tiaoyin-2026-11-27b';
 const FILES = [
   './', './index.html', './tiaoyin.js', './three.min.js', './GLTFLoader.js', './voice.m4a',
   './models/ecorche.glb', './models/diaphragm.glb', './models/skin.glb',
